@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentState: Where should this value live?</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-danger:#FCEBEB;--text-danger:#A32D2D;--bg-warning:#FAEEDA;--text-warning:#854F0B;--radius:8px;--t:#8A8880}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-danger:#791F1F;--text-danger:#F7C1C1;--bg-warning:#633806;--text-warning:#FAC775;--t:#9C9A92}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+header,main{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding-top:24px}
+header a{color:var(--text-accent);font-size:14px;text-decoration:none}
+h1{font-size:22px;font-weight:500;margin:12px 0 4px}
+header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}
+main{padding-bottom:40px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}
+button:hover{background:var(--surface-1)}
+input[type=checkbox],input[type=range]{accent-color:#378ADD}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg text{font-family:inherit}
+.t{font-size:14px;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.box{fill:var(--surface-1);stroke:var(--border-strong)}
+.node{cursor:pointer}
+.node:hover>rect{stroke-width:1.5}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th,.c-teal>.t{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th,.c-purple>.t{fill:#3C3489}.c-purple>.ts{fill:#534AB7}
+.c-red>rect{fill:#FCEBEB;stroke:#A32D2D}.c-red>.th,.c-red>.t{fill:#791F1F}.c-red>.ts{fill:#A32D2D}
+.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th,.c-green>.t{fill:#27500A}.c-green>.ts{fill:#3B6D11}
+.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th,.c-amber>.t{fill:#633806}.c-amber>.ts{fill:#854F0B}
+@media (prefers-color-scheme:dark){
+.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th,.c-gray>.t{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}
+.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th,.c-teal>.t{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}
+.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th,.c-purple>.t{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}
+.c-red>rect{fill:#791F1F;stroke:#F09595}.c-red>.th,.c-red>.t{fill:#F7C1C1}.c-red>.ts{fill:#F09595}
+.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th,.c-green>.t{fill:#C0DD97}.c-green>.ts{fill:#97C459}
+.c-amber>rect{fill:#633806;stroke:#EF9F27}.c-amber>.th,.c-amber>.t{fill:#FAC775}.c-amber>.ts{fill:#EF9F27}}
+</style>
+</head>
+<body>
+<header>
+<a href="../../concept-langchain-agentstate.md">&larr; Back to the tutorial (concept-langchain-agentstate.md)</a>
+<h1>Diagram 3: Where should this value live?</h1>
+<p>Pick a piece of data to see the right place for it and why. Tutorial sections: Part 4 and Part 6.</p>
+</header>
+<main>
+<h2 class="sr-only">Pick a piece of data and see whether it belongs in messages, a custom state field, context, a store or a plain variable.</h2>
+<div id="w-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px"></div>
+<svg width="100%" viewBox="0 0 680 150" role="img"><title>Five places to keep data</title><desc>Messages and custom fields sit inside agent state. Context, store and local variables sit outside it.</desc>
+<rect class="box" x="20" y="14" width="300" height="122" rx="12" stroke-width="0.5"/><text class="th" x="36" y="38">Agent state</text>
+<g id="w-messages" class="c-gray"><rect x="34" y="56" width="132" height="60" rx="8" stroke-width="0.5"/><text class="th" x="100" y="77" text-anchor="middle" dominant-baseline="central">messages</text><text class="ts" x="100" y="97" text-anchor="middle" dominant-baseline="central">conversation</text></g>
+<g id="w-field" class="c-gray"><rect x="174" y="56" width="132" height="60" rx="8" stroke-width="0.5"/><text class="th" x="240" y="77" text-anchor="middle" dominant-baseline="central">Custom field</text><text class="ts" x="240" y="97" text-anchor="middle" dominant-baseline="central">work in progress</text></g>
+<g id="w-context" class="c-gray"><rect x="338" y="56" width="100" height="60" rx="8" stroke-width="0.5"/><text class="th" x="388" y="77" text-anchor="middle" dominant-baseline="central">Context</text><text class="ts" x="388" y="97" text-anchor="middle" dominant-baseline="central">set per call</text></g>
+<g id="w-store" class="c-gray"><rect x="448" y="56" width="100" height="60" rx="8" stroke-width="0.5"/><text class="th" x="498" y="77" text-anchor="middle" dominant-baseline="central">Store</text><text class="ts" x="498" y="97" text-anchor="middle" dominant-baseline="central">across chats</text></g>
+<g id="w-local" class="c-gray"><rect x="558" y="56" width="102" height="60" rx="8" stroke-width="0.5"/><text class="th" x="609" y="77" text-anchor="middle" dominant-baseline="central">Variable</text><text class="ts" x="609" y="97" text-anchor="middle" dominant-baseline="central">one function</text></g>
+</svg>
+<div id="w-chips" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0"></div>
+<p id="w-note" aria-live="polite" aria-atomic="true" style="font-size:14px;line-height:1.6;margin:0;min-height:68px;color:var(--text-primary)"></p>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},cur=1;
+var q=['Changes during the run','Needed by a later step','Needed in other chats','Model reads it directly'];
+var items=[
+['User question','messages',[1,1,0,1],'Conversation belongs in messages. It is the only part of state that is sent to the model by default (AD-01).'],
+['Is the customer verified?','field',[1,1,0,0],'One tool sets it and another tool checks it, so it needs a shared place that your code controls (AD-02).'],
+['Number of model calls','field',[1,1,0,0],'Middleware adds one on each loop. A field that changes as the agent works is state (AD-05).'],
+['Sources found so far','field',[1,1,0,0],'Several steps add to the same list, so give the field a reducer. Without one, the last write wins (AD-04).'],
+['User ID','context',[0,1,0,0],'Your app knows it before the run starts and it never changes. Pass it as context on each call (AD-06).'],
+['API key','context',[0,1,0,0],'Never put secrets in state: a checkpointer would write them to its database (AD-06).'],
+['Preferred language','store',[0,1,1,0],'It should follow the user into new conversations. State is tied to one thread, so use a store (AD-08).'],
+['Loop index inside a tool','local',[1,0,0,0],'No other step needs it. A normal Python variable is enough. Keep state small (AD-11).']];
+items.forEach(function(it,i){var b=document.createElement('button');b.textContent=it[0];b.onclick=function(){cur=i;draw()};$('w-tabs').appendChild(b)});
+q.forEach(function(){$('w-chips').appendChild(document.createElement('div'))});
+function draw(){var it=items[cur];
+[].forEach.call($('w-tabs').children,function(b,i){var on=i===cur;b.setAttribute('aria-pressed',on);b.style.background=on?'var(--bg-accent)':'';b.style.color=on?'var(--text-accent)':''});
+['messages','field','context','store','local'].forEach(function(k){var on=k===it[1],g=$('w-'+k);g.setAttribute('class',on?'c-teal':'c-gray');g.setAttribute('opacity',on?1:.65)});
+[].forEach.call($('w-chips').children,function(d,i){var y=it[2][i];d.textContent=q[i]+': '+(y?'yes':'no');d.style.cssText='font-size:13px;padding:6px 10px;border-radius:8px;background:'+(y?'var(--bg-success)':'var(--surface-1)')+';color:'+(y?'var(--text-success)':'var(--text-secondary)')});
+$('w-note').textContent=it[3]}
+draw()})();
+</script>
+</main>
+</body>
+</html>

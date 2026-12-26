@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentState: One request, step by step</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-danger:#FCEBEB;--text-danger:#A32D2D;--bg-warning:#FAEEDA;--text-warning:#854F0B;--radius:8px;--t:#8A8880}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-danger:#791F1F;--text-danger:#F7C1C1;--bg-warning:#633806;--text-warning:#FAC775;--t:#9C9A92}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+header,main{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding-top:24px}
+header a{color:var(--text-accent);font-size:14px;text-decoration:none}
+h1{font-size:22px;font-weight:500;margin:12px 0 4px}
+header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}
+main{padding-bottom:40px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}
+button:hover{background:var(--surface-1)}
+input[type=checkbox],input[type=range]{accent-color:#378ADD}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg text{font-family:inherit}
+.t{font-size:14px;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.box{fill:var(--surface-1);stroke:var(--border-strong)}
+.node{cursor:pointer}
+.node:hover>rect{stroke-width:1.5}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th,.c-teal>.t{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th,.c-purple>.t{fill:#3C3489}.c-purple>.ts{fill:#534AB7}
+.c-red>rect{fill:#FCEBEB;stroke:#A32D2D}.c-red>.th,.c-red>.t{fill:#791F1F}.c-red>.ts{fill:#A32D2D}
+.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th,.c-green>.t{fill:#27500A}.c-green>.ts{fill:#3B6D11}
+.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th,.c-amber>.t{fill:#633806}.c-amber>.ts{fill:#854F0B}
+@media (prefers-color-scheme:dark){
+.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th,.c-gray>.t{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}
+.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th,.c-teal>.t{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}
+.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th,.c-purple>.t{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}
+.c-red>rect{fill:#791F1F;stroke:#F09595}.c-red>.th,.c-red>.t{fill:#F7C1C1}.c-red>.ts{fill:#F09595}
+.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th,.c-green>.t{fill:#C0DD97}.c-green>.ts{fill:#97C459}
+.c-amber>rect{fill:#633806;stroke:#EF9F27}.c-amber>.th,.c-amber>.t{fill:#FAC775}.c-amber>.ts{fill:#EF9F27}}
+</style>
+</head>
+<body>
+<header>
+<a href="../../concept-langchain-agentstate.md">&larr; Back to the tutorial (concept-langchain-agentstate.md)</a>
+<h1>Diagram 1: One request, step by step</h1>
+<p>Pick a scenario, then press Next. Watch who reads the state, who writes to it, and when verified changes. Tutorial sections: Part 1, Part 2 and Part 5.</p>
+</header>
+<main>
+<h2 class="sr-only">Step through a refund request and watch what each step reads from and writes to agent state.</h2>
+<style>
+.flow{stroke:#378ADD;stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.head{stroke:#378ADD;stroke-width:1.5;fill:none}
+@media (prefers-reduced-motion:no-preference){.flow{animation:mv 1s linear infinite}}
+@keyframes mv{to{stroke-dashoffset:-18}}
+</style>
+<div id="r-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px"></div>
+<svg width="100%" viewBox="0 0 680 384" role="img"><title>Agent state during a refund request</title><desc>Three actors, you, the model and the tools, sit above one shared state box. Arrows show who reads and who writes at each step.</desc>
+<g id="a-you" class="c-gray"><rect x="40" y="16" width="160" height="52" rx="8" stroke-width="0.5"/><text class="th" x="120" y="35" text-anchor="middle" dominant-baseline="central">You</text><text class="ts" x="120" y="53" text-anchor="middle" dominant-baseline="central">ask the question</text></g>
+<g id="a-model" class="c-purple"><rect x="260" y="16" width="160" height="52" rx="8" stroke-width="0.5"/><text class="th" x="340" y="35" text-anchor="middle" dominant-baseline="central">Model</text><text class="ts" x="340" y="53" text-anchor="middle" dominant-baseline="central">requests or answers</text></g>
+<g id="a-tools" class="c-teal"><rect x="480" y="16" width="160" height="52" rx="8" stroke-width="0.5"/><text class="th" x="560" y="35" text-anchor="middle" dominant-baseline="central">Tools</text><text class="ts" x="560" y="53" text-anchor="middle" dominant-baseline="central">your functions run</text></g>
+<g id="rd"><path class="flow" id="rd-l"/><path class="head" id="rd-h"/><text class="ts" id="rd-t" y="104" text-anchor="end">reads</text></g>
+<g id="wr"><path class="flow" id="wr-l"/><path class="head" id="wr-h"/><text class="ts" id="wr-t" y="104">writes</text></g>
+<rect class="box" x="20" y="132" width="640" height="240" rx="12" stroke-width="0.5"/>
+<text class="th" x="36" y="156">Agent state</text>
+<text class="ts" x="36" y="180">messages (built in)</text>
+<text class="ts" x="496" y="180">custom field</text>
+<g id="r-rows"></g>
+<g id="v-box" class="c-gray"><rect x="496" y="190" width="148" height="52" rx="8" stroke-width="0.5"/><text class="th" x="570" y="209" text-anchor="middle" dominant-baseline="central">verified</text><text class="ts" id="v-val" x="570" y="228" text-anchor="middle" dominant-baseline="central">not set</text></g>
+</svg>
+<div style="display:flex;align-items:center;gap:8px;margin:12px 0 8px"><button id="r-prev">&larr; Back</button><button id="r-next">Next &rarr;</button><span id="r-pos" style="font-size:13px;color:var(--text-secondary)"></span></div>
+<p id="r-note" aria-live="polite" aria-atomic="true" style="font-size:14px;line-height:1.6;margin:0;min-height:68px;color:var(--text-primary)"></p>
+<script>
+(function(){
+var Y='You',M='Model',T='Tool';
+var code='Refund order A1. My one-time code is 4321.';
+var runs=[
+{name:'Verify, then refund',steps:[
+['you',0,1,[[Y,code]],null,'You call the agent. Your message becomes the first entry in state.'],
+['model',1,1,[[M,'request: verify_customer("4321")']],null,'The model reads the messages and asks for the verification tool. It runs nothing itself.'],
+['tools',0,1,[[T,'Verified.']],true,'The tool runs and writes two things: a tool message, and verified = True.'],
+['model',1,1,[[M,'request: issue_refund("A1")']],true,'The model reads the messages again. It sees "Verified." but not the custom field.'],
+['tools',1,1,[[T,'Refunded A1.']],true,'The refund tool reads verified from state, finds True, and proceeds.'],
+['model',1,1,[[M,'Your refund for order A1 is done.']],true,'No more tool requests, so the loop ends. invoke returns this whole state.']]},
+{name:'Skip verification',steps:[
+['you',0,1,[[Y,'Refund order A1.']],null,'This time you give no code.'],
+['model',1,1,[[M,'request: issue_refund("A1")']],null,'The model skips the check, even if the prompt said to verify first.'],
+['tools',1,1,[[T,'Refused: verify the customer first.']],null,'The tool reads verified, finds nothing, and refuses. Your code enforced the rule, not the prompt.'],
+['model',1,1,[[M,'Please give me your one-time code first.']],null,'The model reads the refusal and asks for the code.']]},
+{name:'Both in one reply',steps:[
+['you',0,1,[[Y,code]],null,'Same request as the first scenario.'],
+['model',1,1,[[M,'requests: verify_customer and issue_refund']],null,'The model asks for both tools in a single reply.'],
+['tools',1,1,[[T,'Verified.'],[T,'Refused: verify the customer first.']],true,'Both tools start from the state as it was before this step, so the refund tool does not see verified = True yet.'],
+['model',1,1,[[M,'request: issue_refund("A1")']],true,'The model reads the refusal and tries again.'],
+['tools',1,1,[[T,'Refunded A1.']],true,'Now the write from the earlier step is visible, so the refund goes through.'],
+['model',1,1,[[M,'Your refund for order A1 is done.']],true,'Lesson: a tool cannot see what another tool writes in the same step.']]}];
+var cx={you:120,model:340,tools:560},ri=0,si=0,$=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;return e}
+runs.forEach(function(r,i){var b=document.createElement('button');b.textContent=r.name;b.onclick=function(){ri=i;si=0;draw()};$('r-tabs').appendChild(b)});
+function draw(){
+var st=runs[ri].steps,s=st[si],x=cx[s[0]];
+[].forEach.call($('r-tabs').children,function(b,i){var on=i===ri;b.setAttribute('aria-pressed',on);b.style.background=on?'var(--bg-accent)':'';b.style.color=on?'var(--text-accent)':''});
+Object.keys(cx).forEach(function(k){$('a-'+k).setAttribute('opacity',k===s[0]?1:.6)});
+$('rd').setAttribute('visibility',s[1]?'visible':'hidden');$('wr').setAttribute('visibility',s[2]?'visible':'hidden');
+var a=x-18,b=x+18;
+$('rd-l').setAttribute('d','M'+a+' 128 L'+a+' 74');$('rd-h').setAttribute('d','M'+(a-4)+' 79 L'+a+' 73 L'+(a+4)+' 79');$('rd-t').setAttribute('x',a-8);
+$('wr-l').setAttribute('d','M'+b+' 72 L'+b+' 126');$('wr-h').setAttribute('d','M'+(b-4)+' 121 L'+b+' 127 L'+(b+4)+' 121');$('wr-t').setAttribute('x',b+8);
+var g=$('r-rows');g.textContent='';var n=0;
+for(var i=0;i<=si;i++)st[i][3].forEach(function(m){var y=202+24*n,nw=i===si;
+if(nw)g.appendChild(el('rect',{x:28,y:y-15,width:452,height:22,rx:4,style:'fill:var(--bg-accent)'}));
+g.appendChild(el('text',{'class':'ts',x:36,y:y,style:nw?'fill:var(--text-accent)':''},m[0]));
+g.appendChild(el('text',{'class':'ts',x:88,y:y,style:'fill:'+(nw?'var(--text-accent)':'var(--text-primary)')},m[1]));n++});
+$('v-box').setAttribute('class',s[4]?'c-green':'c-gray');$('v-val').textContent=s[4]?'True':'not set';
+$('r-pos').textContent='Step '+(si+1)+' of '+st.length;$('r-note').textContent=s[5]}
+$('r-prev').onclick=function(){if(si>0){si--;draw()}};
+$('r-next').onclick=function(){si=si<runs[ri].steps.length-1?si+1:0;draw()};
+draw()})();
+</script>
+</main>
+</body>
+</html>

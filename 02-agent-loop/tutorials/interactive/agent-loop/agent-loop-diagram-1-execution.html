@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagram 1: Follow the agent loop</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-danger:#FCEBEB;--text-danger:#A32D2D;--bg-warning:#FAEEDA;--text-warning:#854F0B;--radius:8px;--t:#8A8880;--flow:#185FA5;--inactive:.28;--active:1;--shadow:rgba(31,30,29,.08)}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-danger:#791F1F;--text-danger:#F7C1C1;--bg-warning:#633806;--text-warning:#FAC775;--t:#9C9A92;--flow:#B5D4F4;--inactive:.25;--active:1;--shadow:rgba(0,0,0,.18)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+header,main{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding-top:24px}
+header a{color:var(--text-accent);font-size:14px;text-decoration:none}
+h1{font-size:22px;font-weight:500;margin:12px 0 4px}
+header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}
+main{padding-bottom:40px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}
+button:hover{background:var(--surface-1)}
+button.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+button:focus-visible{outline:2px solid var(--border-accent);outline-offset:2px}
+input[type=checkbox],input[type=range]{accent-color:var(--flow)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg text{font-family:inherit}
+.t{font-size:14px;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.box{fill:var(--surface-1);stroke:var(--border-strong)}
+.node{cursor:pointer;transition:opacity .2s}
+.node:hover>rect{stroke-width:1.5}
+.node.dim{opacity:var(--inactive)}
+.node.active{opacity:var(--active)}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th,.c-teal>.t{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th,.c-purple>.t{fill:#3C3489}.c-purple>.ts{fill:#534AB7}
+.c-red>rect{fill:#FCEBEB;stroke:#A32D2D}.c-red>.th,.c-red>.t{fill:#791F1F}.c-red>.ts{fill:#A32D2D}
+.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th,.c-green>.t{fill:#27500A}.c-green>.ts{fill:#3B6D11}
+.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th,.c-amber>.t{fill:#633806}.c-amber>.ts{fill:#854F0B}
+@media (prefers-color-scheme:dark){
+.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th,.c-gray>.t{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}
+.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th,.c-teal>.t{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}
+.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th,.c-purple>.t{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}
+.c-red>rect{fill:#791F1F;stroke:#F09595}.c-red>.th,.c-red>.t{fill:#F7C1C1}.c-red>.ts{fill:#F09595}
+.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th,.c-green>.t{fill:#C0DD97}.c-green>.ts{fill:#97C459}
+.c-amber>rect{fill:#633806;stroke:#EF9F27}.c-amber>.th,.c-amber>.t{fill:#FAC775}.c-amber>.ts{fill:#EF9F27}}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.step-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.step-buttons button{min-width:38px}
+.panel{background:var(--surface-2);border:.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:14px;box-shadow:0 2px 8px var(--shadow)}
+.panel h3{font-size:15px;margin:0 0 5px;font-weight:600}
+.panel p{font-size:14px;color:var(--text-secondary);margin:4px 0}
+.data-hand{display:inline-block;background:var(--bg-success);color:var(--text-success);border-radius:999px;padding:3px 10px;font-size:13px;margin:3px 0}
+.decision{font-size:12px;color:var(--text-accent);margin-top:7px}
+.flow{fill:none;stroke:var(--flow);stroke-width:1.8;marker-end:url(#arrow);transition:opacity .2s}
+.flow.dim{opacity:.12}
+.flow.active{opacity:1;stroke-dasharray:7 5;animation:move 1s linear infinite}
+@keyframes move{to{stroke-dashoffset:-24}}
+.legend{font-size:13px;color:var(--text-secondary);margin:8px 0}
+@media (prefers-reduced-motion:reduce){.flow.active{animation:none}}
+@media (max-width:520px){header,main{padding-left:12px;padding-right:12px}.panel{padding:10px}button{font-size:12px;padding:5px 8px}}
+</style>
+</head>
+<body>
+<header>
+<a href="../../concept-agent-loop.md">&larr; Back to the agent-loop tutorial</a>
+<h1>Diagram 1: Follow the agent loop</h1>
+<p>Step through execution, select components, and compare the manual loop with LangChain. Tutorial sections: Parts 1, 2, and 5.</p>
+</header>
+<main>
+<div class="widget">
+<h2 class="sr-only">Interactive agent execution loop. Step through model invocation, tool request, Python execution, result correlation, and the final answer.</h2>
+<div class="controls" aria-label="Implementation choice">
+<button type="button" class="mode active" data-mode="manual" aria-pressed="true">Manual loop</button>
+<button type="button" class="mode" data-mode="langchain" aria-pressed="false">LangChain harness</button>
+</div>
+<div class="step-buttons" aria-label="Execution steps">
+<button type="button" class="step active" data-step="0">1</button>
+<button type="button" class="step" data-step="1">2</button>
+<button type="button" class="step" data-step="2">3</button>
+<button type="button" class="step" data-step="3">4</button>
+<button type="button" class="step" data-step="4">5</button>
+<button type="button" class="step" data-step="5">6</button>
+<button type="button" id="previous" aria-label="Previous step">&larr; Previous</button>
+<button type="button" id="next" aria-label="Next step">Next &rarr;</button>
+</div>
+<p class="legend" id="step-label">Step 1 of 6: Send the conversation</p>
+<svg viewBox="0 0 680 390" role="img" aria-labelledby="execution-title execution-desc">
+<title id="execution-title">Agent loop execution</title>
+<desc id="execution-desc">The history enters a harness, the model requests a tool, Python executes it, and the result returns before the final answer.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--flow)"/></marker></defs>
+<path id="edge-history" class="flow active" d="M160 195 C220 195 215 115 275 105"/>
+<path id="edge-model-out" class="flow active" d="M425 102 H500"/>
+<path id="edge-request" class="flow dim" d="M500 128 H425"/>
+<path id="edge-dispatch" class="flow dim" d="M402 134 C455 175 448 245 500 278"/>
+<path id="edge-result" class="flow dim" d="M500 310 C420 330 435 190 385 134"/>
+<path id="edge-final" class="flow dim" d="M350 134 V260"/>
+<text x="174" y="225" class="ts">history</text>
+<text x="445" y="91" class="ts">invoke</text>
+<text x="445" y="149" class="ts">request</text>
+<text x="410" y="219" class="ts">call</text>
+<text x="423" y="327" class="ts">result</text>
+<text x="359" y="211" class="ts">answer</text>
+<g id="node-history" class="node c-purple active" data-info="history" tabindex="0" role="button" aria-label="Explain message history">
+<rect x="30" y="165" width="130" height="64" rx="8"/>
+<text x="95" y="191" text-anchor="middle" class="th">Notebook</text>
+<text x="95" y="213" text-anchor="middle" class="ts">messages list</text>
+</g>
+<g id="node-harness" class="node c-purple active" data-info="harness" tabindex="0" role="button" aria-label="Explain agent harness">
+<rect x="275" y="70" width="150" height="64" rx="8"/>
+<text id="harness-title" x="350" y="96" text-anchor="middle" class="th">Your Python loop</text>
+<text id="harness-subtitle" x="350" y="118" text-anchor="middle" class="ts">manual dispatch</text>
+</g>
+<g id="node-model" class="node c-teal active" data-info="model" tabindex="0" role="button" aria-label="Explain model">
+<rect x="500" y="70" width="150" height="64" rx="8"/>
+<text x="575" y="96" text-anchor="middle" class="th">Decision maker</text>
+<text x="575" y="118" text-anchor="middle" class="ts">ChatOllama + Gemma</text>
+</g>
+<g id="node-tool" class="node c-green dim" data-info="tool" tabindex="0" role="button" aria-label="Explain Python tool">
+<rect x="500" y="260" width="150" height="64" rx="8"/>
+<text x="575" y="286" text-anchor="middle" class="th">Worker</text>
+<text x="575" y="308" text-anchor="middle" class="ts">get_weather()</text>
+</g>
+<g id="node-final" class="node c-amber dim" data-info="final" tabindex="0" role="button" aria-label="Explain final answer">
+<rect x="275" y="260" width="150" height="64" rx="8"/>
+<text x="350" y="286" text-anchor="middle" class="th">Final response</text>
+<text x="350" y="308" text-anchor="middle" class="ts">no more tool calls</text>
+</g>
+</svg>
+<div class="panel" aria-live="polite">
+<span class="data-hand" id="data-hand">Data in hand: instructions + question</span>
+<h3 id="detail-title">Send the conversation</h3>
+<p id="detail-text">The harness sends the system instruction, user question, and tool definitions to the model.</p>
+<p class="decision" id="detail-decision">Decisions: AD-04, AD-05, AD-06</p>
+</div>
+<p class="legend">Try the numbered steps, then select any box. Switch implementations to see who owns the harness.</p>
+</div>
+<script>
+(function(){
+  const steps = [
+    {label:'Send the conversation', data:'instructions + question', text:'The harness sends the system instruction, user question, and tool definitions to the model.', decisions:'AD-04, AD-05, AD-06', nodes:['history','harness','model'], edges:['history','model-out']},
+    {label:'Receive a tool request', data:'name + arguments + request ID', text:'The model returns an AIMessage containing a get_weather request. It has not executed Python or obtained weather data.', decisions:'AD-04, AD-08', nodes:['model','harness'], edges:['request']},
+    {label:'Dispatch to Python', data:'get_weather(city="San Francisco")', text:'The harness inspects the tool name and calls the matching function with the model-supplied arguments.', decisions:'AD-02, AD-08', nodes:['harness','tool'], edges:['dispatch']},
+    {label:'Execute the function', data:'It\'s always sunny in San Francisco!', text:'Python runs the deterministic function. This is the moment the weather result actually appears.', decisions:'AD-02, AD-08', nodes:['tool','harness'], edges:['result']},
+    {label:'Append the correlated result', data:'ToolMessage + the same request ID', text:'The harness appends the tool result with the original request ID, then sends the expanded history to the model.', decisions:'AD-06, AD-07', nodes:['history','harness','model'], edges:['history','model-out']},
+    {label:'Stop at the final answer', data:'final natural-language answer', text:'The model uses the tool result and returns no more tool calls. The loop stops and exposes the final message history.', decisions:'AD-09, AD-10, AD-12', nodes:['model','harness','final'], edges:['request','final']}
+  ];
+  const info = {
+    history:{title:'Conversation notebook', text:'The ordered messages preserve what the user asked, what the model requested, and what the tool returned.', decision:'AD-05, AD-06, AD-07'},
+    model:{title:'Decision maker', text:'Gemma generates either a structured tool request or a final answer. It does not execute the function.', decision:'AD-03, AD-08'},
+    tool:{title:'Python worker', text:'This ordinary function runs in your application process and returns deterministic text.', decision:'AD-02, AD-08'},
+    final:{title:'Termination', text:'An empty tool_calls list is the normal stopping condition in these examples.', decision:'AD-09, AD-12'}
+  };
+  let current = 0;
+  let mode = 'manual';
+  const allNodes = ['history','harness','model','tool','final'];
+  const allEdges = ['history','model-out','request','dispatch','result','final'];
+  function activate(id, active){document.getElementById(id).classList.toggle('active',active);document.getElementById(id).classList.toggle('dim',!active);}
+  function render(){
+    const s = steps[current];
+    allNodes.forEach(n=>activate('node-'+n,s.nodes.includes(n)));
+    allEdges.forEach(e=>activate('edge-'+e,s.edges.includes(e)));
+    document.querySelectorAll('.step').forEach((b,i)=>{b.classList.toggle('active',i===current);b.setAttribute('aria-pressed',i===current?'true':'false');});
+    document.getElementById('step-label').textContent='Step '+(current+1)+' of 6: '+s.label;
+    document.getElementById('data-hand').textContent='Data in hand: '+s.data;
+    document.getElementById('detail-title').textContent=s.label;
+    document.getElementById('detail-text').textContent=s.text;
+    document.getElementById('detail-decision').textContent='Decisions: '+s.decisions;
+    document.getElementById('previous').disabled=current===0;
+    document.getElementById('next').disabled=current===steps.length-1;
+  }
+  function setMode(nextMode){
+    mode=nextMode;
+    document.querySelectorAll('.mode').forEach(b=>{const selected=b.dataset.mode===mode;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',selected?'true':'false');});
+    document.getElementById('harness-title').textContent=mode==='manual'?'Your Python loop':'create_agent';
+    document.getElementById('harness-subtitle').textContent=mode==='manual'?'manual dispatch':'framework harness';
+  }
+  document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>{current=Number(b.dataset.step);render();}));
+  document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+  document.getElementById('previous').addEventListener('click',()=>{if(current>0){current--;render();}});
+  document.getElementById('next').addEventListener('click',()=>{if(current<steps.length-1){current++;render();}});
+  document.querySelectorAll('.node').forEach(n=>{
+    function explain(){
+      let item=info[n.dataset.info];
+      if(n.dataset.info==='harness')item=mode==='manual'?{title:'Your Python loop',text:'You invoke the model, inspect calls, dispatch functions, correlate results, and stop the loop.',decision:'AD-04, AD-06, AD-07, AD-09'}:{title:'LangChain harness',text:'create_agent performs those coordination responsibilities while your application supplies the model, prompt, and tool.',decision:'AD-10'};
+      document.getElementById('detail-title').textContent=item.title;
+      document.getElementById('detail-text').textContent=item.text;
+      document.getElementById('detail-decision').textContent='Decisions: '+item.decision;
+    }
+    n.addEventListener('click',explain);
+    n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();explain();}});
+  });
+  render();
+})();
+</script>
+</main>
+</body>
+</html>

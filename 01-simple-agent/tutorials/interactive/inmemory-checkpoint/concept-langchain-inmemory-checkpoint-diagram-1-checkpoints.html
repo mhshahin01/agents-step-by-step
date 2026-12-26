@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InMemorySaver: Checkpoints in one run</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-danger:#FCEBEB;--text-danger:#A32D2D;--bg-warning:#FAEEDA;--text-warning:#854F0B;--radius:8px;--t:#8A8880}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-danger:#791F1F;--text-danger:#F7C1C1;--bg-warning:#633806;--text-warning:#FAC775;--t:#9C9A92}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+header,main{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding-top:24px}
+header a{color:var(--text-accent);font-size:14px;text-decoration:none}
+h1{font-size:22px;font-weight:500;margin:12px 0 4px}
+header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}
+main{padding-bottom:40px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}
+button:hover{background:var(--surface-1)}
+input[type=checkbox],input[type=range]{accent-color:#378ADD}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg text{font-family:inherit}
+.t{font-size:14px;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.box{fill:var(--surface-1);stroke:var(--border-strong)}
+.node{cursor:pointer}
+.node:hover>rect{stroke-width:1.5}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th,.c-teal>.t{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th,.c-purple>.t{fill:#3C3489}.c-purple>.ts{fill:#534AB7}
+.c-red>rect{fill:#FCEBEB;stroke:#A32D2D}.c-red>.th,.c-red>.t{fill:#791F1F}.c-red>.ts{fill:#A32D2D}
+.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th,.c-green>.t{fill:#27500A}.c-green>.ts{fill:#3B6D11}
+.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th,.c-amber>.t{fill:#633806}.c-amber>.ts{fill:#854F0B}
+@media (prefers-color-scheme:dark){
+.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th,.c-gray>.t{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}
+.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th,.c-teal>.t{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}
+.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th,.c-purple>.t{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}
+.c-red>rect{fill:#791F1F;stroke:#F09595}.c-red>.th,.c-red>.t{fill:#F7C1C1}.c-red>.ts{fill:#F09595}
+.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th,.c-green>.t{fill:#C0DD97}.c-green>.ts{fill:#97C459}
+.c-amber>rect{fill:#633806;stroke:#EF9F27}.c-amber>.th,.c-amber>.t{fill:#FAC775}.c-amber>.ts{fill:#EF9F27}}
+</style>
+</head>
+<body>
+<header>
+<a href="../../concept-langchain-inmemory-checkpoint.md">&larr; Back to the tutorial (concept-langchain-inmemory-checkpoint.md)</a>
+<h1>Diagram 1: Checkpoints in one run</h1>
+<p>Pick a scenario, then press Next. Watch what is saved after each step and what is loaded later. Tutorial sections: Part 2, Part 3 and Part 5.</p>
+</header>
+<main>
+<h2 class="sr-only">Step through an agent run and watch InMemorySaver save, load and branch checkpoints.</h2>
+<div id="c-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px"></div>
+<svg id="c-svg" width="100%" viewBox="0 0 680 236" role="img"><title>Checkpoints saved during one agent run</title><desc>The top row shows the work: your question, the model, the tool and the model again. The bottom row shows the checkpoint saved after each piece of work.</desc>
+<g id="c-work"></g>
+<rect class="box" id="c-ram" x="12" y="104" width="656" height="124" rx="12" stroke-width="0.5"/>
+<text class="th" x="28" y="126">InMemorySaver (RAM), thread chat-1</text>
+<g id="c-cards"></g>
+<g id="c-arr"></g>
+</svg>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 8px"><button id="c-prev">&larr; Back</button><button id="c-next">Next &rarr;</button><span id="c-pos" style="font-size:13px;color:var(--text-secondary)"></span><span id="c-chips" style="display:flex;gap:8px;margin-left:auto"></span></div>
+<p id="c-note" aria-live="polite" aria-atomic="true" style="font-size:14px;line-height:1.6;margin:0;min-height:68px;color:var(--text-primary)"></p>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;return e}
+var W=[['You ask','pay for order A1'],['Model','asks for the tool'],['Tool','charges the card'],['Model','writes the answer']];
+var C=[['Checkpoint 0','1 message','next: model'],['Checkpoint 1','2 messages','next: tools'],['Checkpoint 2','3 messages','next: model'],['Checkpoint 3','4 messages','next: nothing']];
+var runs=[
+{n:'Normal run',s:[
+['a---','s---',0,0,0,'Your question is saved first, before any work is done.'],
+['da--','ds--',0,1,0,'The model asks for the tool. That request is saved, together with the note that the tool comes next.'],
+['dda-','dds-',0,1,1,'The tool runs and its result is saved.'],
+['ddda','ddds',0,2,1,'The model writes the answer. "next: nothing" means the run is finished.']]},
+{n:'A step fails',s:[
+['a---','s---',0,0,0,'Same start: the question is saved.'],
+['da--','ds--',0,1,0,'The model asks for the tool, and checkpoint 1 is saved.'],
+['ddx-','dd--',0,1,1,'The payment service is down and the call raises an error. Checkpoint 1 is still there, waiting at "next: tools".'],
+['ddw-','dl--',0,1,1,'You call invoke(None) with the same thread_id. Checkpoint 1 is loaded. The model is not called again.'],
+['dda-','dds-',0,1,2,'The tool runs again and works. It ran twice, so it must be safe to repeat (AD-07).'],
+['ddda','ddds',0,2,2,'Two model calls instead of three. This works while the program stays up: a restart would empty the RAM.']]},
+{n:'Wait for approval',s:[
+['a---','s---',0,0,0,'Same start: the question is saved.'],
+['da--','ds--',0,1,0,'The model asks for a risky tool.'],
+['ddw-','dd--',0,1,0,'The agent stops and returns. Nothing runs while a person decides. The saver holds the paused run (AD-11).'],
+['ddw-','dl--',0,1,0,'The person approves. You send Command(resume=...), and the saved state is loaded.'],
+['dda-','dds-',0,1,1,'Only now does the tool run.'],
+['ddda','ddds',0,2,1,'Done. For real approvals use a database: a restart during the wait would lose the pause (AD-01).']]},
+{n:'Go back in time',s:[
+['dddd','dddd',0,2,1,'The run is finished and all checkpoints are still stored.'],
+['w---','lddd',0,2,1,'You pick checkpoint 0 from get_state_history and pass its config to invoke.'],
+['da--','dddd',1,3,1,'The model runs again and answers differently. The new checkpoint starts a branch. The old ones stay, and the thread continues from the new branch.']]}];
+var ri=0,si=0;
+runs.forEach(function(r,i){var b=document.createElement('button');b.textContent=r.n;b.onclick=function(){ri=i;si=0;draw()};$('c-tabs').appendChild(b)});
+function box(g,x,y,w,h,cls,op,lines){var q=el('g',{'class':cls,opacity:op});q.appendChild(el('rect',{x:x,y:y,width:w,height:h,rx:8,'stroke-width':.5}));
+lines.forEach(function(t,i){q.appendChild(el('text',{'class':i?'ts':'th',x:x+w/2,y:y+19+i*18,'text-anchor':'middle','dominant-baseline':'central'},t))});g.appendChild(q)}
+function draw(){
+var st=runs[ri].s,s=st[si];
+[].forEach.call($('c-tabs').children,function(b,i){var on=i===ri;b.setAttribute('aria-pressed',on);b.style.background=on?'var(--bg-accent)':'';b.style.color=on?'var(--text-accent)':''});
+var H=ri===3?326:236;$('c-svg').setAttribute('viewBox','0 0 680 '+H);$('c-ram').setAttribute('height',H-112);
+var w=$('c-work'),c=$('c-cards'),a=$('c-arr');w.textContent='';c.textContent='';a.textContent='';
+for(var i=0;i<4;i++){var x=24+161*i,k=s[0][i],m=s[1][i];
+var cl={a:'c-purple',d:'c-purple',x:'c-red',w:'c-amber','-':'c-gray'}[k];
+var sub=k==='x'?'service is down':(k==='w'&&i===2?(ri===2?(si===2?'waiting for you':'approved'):'will try again'):(k==='w'?'start again here':W[i][1]));
+if(ri===2&&i===0)sub='refund order A1';if(ri===2&&i===2&&(k==='a'||k==='d'))sub='issues the refund';if(ri===3&&si===2&&i===1)sub='answers differently';var L=ri===2&&i===1?[C[1][0],C[1][1],'next: approval']:C[i];
+box(w,x,12,149,54,cl,k==='-'?.6:(k==='d'?.75:1),[W[i][0],sub]);
+if(m==='-')box(c,x,138,149,76,'c-gray',.6,['Checkpoint '+i,'not saved yet']);
+else box(c,x,138,149,76,m==='l'?'c-green':'c-teal',m==='d'?.8:1,m==='l'?[L[0]+': loaded',L[1],L[2]]:L);
+var ax=x+74.5;
+if(m==='s'){a.appendChild(el('path',{d:'M'+ax+' 70 L'+ax+' 100 M'+(ax-4)+' 94 L'+ax+' 100 L'+(ax+4)+' 94',fill:'none',stroke:'#378ADD','stroke-width':1.5}));a.appendChild(el('text',{'class':'ts',x:ax+8,y:90},'save'))}
+if(m==='l'){a.appendChild(el('path',{d:'M'+ax+' 101 L'+ax+' 70 M'+(ax-4)+' 76 L'+ax+' 70 L'+(ax+4)+' 76',fill:'none',stroke:'#378ADD','stroke-width':1.5}));a.appendChild(el('text',{'class':'ts',x:ax+8,y:90},'load'))}}
+if(s[2]){box(c,185,232,149,76,'c-green',1,['New branch','2 messages','next: nothing']);
+a.appendChild(el('path',{d:'M98 218 L98 270 L180 270 M174 266 L181 270 L174 274',fill:'none',stroke:'#378ADD','stroke-width':1.5}))}
+$('c-chips').textContent='';[['Model calls',s[3]],['Tool runs',s[4]]].forEach(function(z){var d=document.createElement('span');d.textContent=z[0]+': '+z[1];d.style.cssText='font-size:13px;padding:4px 10px;border-radius:8px;background:var(--surface-1);color:var(--text-secondary)';$('c-chips').appendChild(d)});
+$('c-pos').textContent='Step '+(si+1)+' of '+st.length;$('c-note').textContent=s[5]}
+$('c-prev').onclick=function(){if(si>0){si--;draw()}};
+$('c-next').onclick=function(){si=si<runs[ri].s.length-1?si+1:0;draw()};
+draw()})();
+</script>
+</main>
+</body>
+</html>

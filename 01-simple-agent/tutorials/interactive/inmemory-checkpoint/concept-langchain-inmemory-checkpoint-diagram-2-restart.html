@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InMemorySaver: Who still remembers?</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-danger:#FCEBEB;--text-danger:#A32D2D;--bg-warning:#FAEEDA;--text-warning:#854F0B;--radius:8px;--t:#8A8880}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-danger:#791F1F;--text-danger:#F7C1C1;--bg-warning:#633806;--text-warning:#FAC775;--t:#9C9A92}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+header,main{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding-top:24px}
+header a{color:var(--text-accent);font-size:14px;text-decoration:none}
+h1{font-size:22px;font-weight:500;margin:12px 0 4px}
+header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}
+main{padding-bottom:40px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}
+button:hover{background:var(--surface-1)}
+input[type=checkbox],input[type=range]{accent-color:#378ADD}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg text{font-family:inherit}
+.t{font-size:14px;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.box{fill:var(--surface-1);stroke:var(--border-strong)}
+.node{cursor:pointer}
+.node:hover>rect{stroke-width:1.5}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th,.c-teal>.t{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th,.c-purple>.t{fill:#3C3489}.c-purple>.ts{fill:#534AB7}
+.c-red>rect{fill:#FCEBEB;stroke:#A32D2D}.c-red>.th,.c-red>.t{fill:#791F1F}.c-red>.ts{fill:#A32D2D}
+.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th,.c-green>.t{fill:#27500A}.c-green>.ts{fill:#3B6D11}
+.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th,.c-amber>.t{fill:#633806}.c-amber>.ts{fill:#854F0B}
+@media (prefers-color-scheme:dark){
+.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th,.c-gray>.t{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}
+.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th,.c-teal>.t{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}
+.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th,.c-purple>.t{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}
+.c-red>rect{fill:#791F1F;stroke:#F09595}.c-red>.th,.c-red>.t{fill:#F7C1C1}.c-red>.ts{fill:#F09595}
+.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th,.c-green>.t{fill:#C0DD97}.c-green>.ts{fill:#97C459}
+.c-amber>rect{fill:#633806;stroke:#EF9F27}.c-amber>.th,.c-amber>.t{fill:#FAC775}.c-amber>.ts{fill:#EF9F27}}
+</style>
+</head>
+<body>
+<header>
+<a href="../../concept-langchain-inmemory-checkpoint.md">&larr; Back to the tutorial (concept-langchain-inmemory-checkpoint.md)</a>
+<h1>Diagram 2: Who still remembers?</h1>
+<p>Pick a saver, then a situation. Try InMemorySaver after a restart first. Tutorial sections: Part 4.</p>
+</header>
+<main>
+<h2 class="sr-only">Pick a saver and a situation, and see whether the agent still remembers the conversation.</h2>
+<div style="font-size:13px;color:var(--text-secondary);margin:0 0 6px">Saver</div><div id="m-sv" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px"></div>
+<div style="font-size:13px;color:var(--text-secondary);margin:0 0 6px">The next message arrives</div><div id="m-ev" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px"></div>
+<svg width="100%" viewBox="0 0 680 250" role="img"><title>Where saved conversations live</title><desc>Two servers each run a program with its own RAM. Server 1 also has a file on disk. A database is shared by both servers.</desc>
+<g id="m-p1"><rect class="box" x="20" y="12" width="300" height="112" rx="12" stroke-width="0.5"/><text class="th" x="36" y="36">Program on server 1</text></g>
+<g id="m-p2"><rect class="box" x="360" y="12" width="300" height="112" rx="12" stroke-width="0.5"/><text class="th" x="376" y="36">Program on server 2</text></g>
+<g id="m-r1" class="c-gray"><rect x="140" y="52" width="164" height="56" rx="8" stroke-width="0.5"/><text class="th" x="222" y="71" text-anchor="middle" dominant-baseline="central">RAM</text><text class="ts" id="m-r1t" x="222" y="90" text-anchor="middle" dominant-baseline="central">empty</text></g>
+<g id="m-r2" class="c-gray"><rect x="480" y="52" width="164" height="56" rx="8" stroke-width="0.5"/><text class="th" x="562" y="71" text-anchor="middle" dominant-baseline="central">RAM</text><text class="ts" id="m-r2t" x="562" y="90" text-anchor="middle" dominant-baseline="central">empty</text></g>
+<g id="m-f" class="c-gray"><rect x="20" y="182" width="190" height="56" rx="8" stroke-width="0.5"/><text class="th" x="115" y="201" text-anchor="middle" dominant-baseline="central">File on server 1</text><text class="ts" id="m-ft" x="115" y="220" text-anchor="middle" dominant-baseline="central">not used</text></g>
+<g id="m-d" class="c-gray"><rect x="360" y="182" width="300" height="56" rx="8" stroke-width="0.5"/><text class="th" x="510" y="201" text-anchor="middle" dominant-baseline="central">Database, shared by all servers</text><text class="ts" id="m-dt" x="510" y="220" text-anchor="middle" dominant-baseline="central">not used</text></g>
+<path id="m-l" fill="none" stroke="#378ADD" stroke-width="1.5"/><path id="m-h" fill="none" stroke="#378ADD" stroke-width="1.5"/>
+</svg>
+<div id="m-res" aria-live="polite" aria-atomic="true" style="font-size:16px;font-weight:500;padding:10px 14px;border-radius:8px;margin:12px 0 8px"></div>
+<p id="m-note" style="font-size:14px;line-height:1.6;margin:0;min-height:68px;color:var(--text-primary)"></p>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},sv=1,ev=0;
+var S=['No checkpointer','InMemorySaver','SqliteSaver','PostgresSaver'],E=['In the same program','After a restart','On server 2'];
+var ok=[[0,0,0],[1,0,0],[1,1,0],[1,1,1]];
+var N=[
+['Nothing is saved, so every call starts from zero. A thread_id alone does not help: it is ignored without an error.','Nothing was saved before the restart either.','Server 2 has nothing to load.'],
+['The copy is in this program\u2019s RAM, so the chat continues. This is all you need for learning, demos and tests.','The program started again with empty RAM. The conversation is gone (AD-01).','Each program has its own RAM. Server 2 has never seen this conversation. The same happens with several worker processes on one server.'],
+['The copy is loaded from a file on disk.','The file is still on disk, so the chat continues after the restart.','The file is on server 1. Server 2 cannot see it. SQLite suits a single machine.'],
+['The copy is loaded from the database.','The database was not restarted, so the chat continues.','Both servers use the same database, so it does not matter which one answers. This is the production choice.']];
+S.forEach(function(t,i){var b=document.createElement('button');b.textContent=t;b.onclick=function(){sv=i;draw()};$('m-sv').appendChild(b)});
+E.forEach(function(t,i){var b=document.createElement('button');b.textContent=t;b.onclick=function(){ev=i;draw()};$('m-ev').appendChild(b)});
+function mark(p,c){[].forEach.call($(p).children,function(b,i){var on=i===c;b.setAttribute('aria-pressed',on);b.style.background=on?'var(--bg-accent)':'';b.style.color=on?'var(--text-accent)':''})}
+function put(g,t,on,txt){$(g).setAttribute('class',on?'c-teal':'c-gray');$(g).setAttribute('opacity',on||g==='m-r1'||g==='m-r2'?1:.6);$(t).textContent=txt}
+function draw(){mark('m-sv',sv);mark('m-ev',ev);var two=ev===2,g=ok[sv][ev];
+$('m-p1').setAttribute('opacity',two?.6:1);$('m-p2').setAttribute('opacity',two?1:.6);
+var ram=sv===1&&ev!==1;
+put('m-r1','m-r1t',ram,ram?'chat-1 saved here':(sv===1?'emptied by restart':'nothing saved'));
+put('m-r2','m-r2t',false,'nothing saved');
+put('m-f','m-ft',sv===2,sv===2?'chat-1 saved here':'not used');put('m-d','m-dt',sv===3,sv===3?'chat-1 saved here':'not used');
+var l='',h='';
+if(sv===2&&!two){l='M80 178 L80 128';h='M76 134 L80 127 L84 134'}
+if(sv===3&&!two){l='M340 210 L270 210 L270 128';h='M266 134 L270 127 L274 134';l='M356 210 L270 210 L270 128'}
+if(sv===3&&two){l='M420 178 L420 128';h='M416 134 L420 127 L424 134'}
+$('m-l').setAttribute('d',l);$('m-h').setAttribute('d',h);
+var r=$('m-res');r.textContent=g?'The agent remembers':'The agent has forgotten';r.style.background=g?'var(--bg-success)':'var(--bg-danger)';r.style.color=g?'var(--text-success)':'var(--text-danger)';
+$('m-note').textContent=N[sv][ev]}
+draw()})();
+</script>
+</main>
+</body>
+</html>

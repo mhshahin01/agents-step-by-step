@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagram 2: Follow the messages</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-danger:#FCEBEB;--text-danger:#A32D2D;--bg-warning:#FAEEDA;--text-warning:#854F0B;--radius:8px;--t:#8A8880;--flow:#185FA5;--inactive:.28;--active:1;--shadow:rgba(31,30,29,.08)}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-danger:#791F1F;--text-danger:#F7C1C1;--bg-warning:#633806;--text-warning:#FAC775;--t:#9C9A92;--flow:#B5D4F4;--inactive:.25;--active:1;--shadow:rgba(0,0,0,.18)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+header,main{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding-top:24px}
+header a{color:var(--text-accent);font-size:14px;text-decoration:none}
+h1{font-size:22px;font-weight:500;margin:12px 0 4px}
+header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}
+main{padding-bottom:40px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}
+button:hover{background:var(--surface-1)}
+button.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+button:focus-visible{outline:2px solid var(--border-accent);outline-offset:2px}
+input[type=checkbox],input[type=range]{accent-color:var(--flow)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg text{font-family:inherit}
+.t{font-size:14px;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.box{fill:var(--surface-1);stroke:var(--border-strong)}
+.node{cursor:pointer;transition:opacity .2s}
+.node:hover>rect{stroke-width:1.5}
+.node.dim{opacity:var(--inactive)}
+.node.active{opacity:var(--active)}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th,.c-teal>.t{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th,.c-purple>.t{fill:#3C3489}.c-purple>.ts{fill:#534AB7}
+.c-red>rect{fill:#FCEBEB;stroke:#A32D2D}.c-red>.th,.c-red>.t{fill:#791F1F}.c-red>.ts{fill:#A32D2D}
+.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th,.c-green>.t{fill:#27500A}.c-green>.ts{fill:#3B6D11}
+.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th,.c-amber>.t{fill:#633806}.c-amber>.ts{fill:#854F0B}
+@media (prefers-color-scheme:dark){
+.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th,.c-gray>.t{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}
+.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th,.c-teal>.t{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}
+.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th,.c-purple>.t{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}
+.c-red>rect{fill:#791F1F;stroke:#F09595}.c-red>.th,.c-red>.t{fill:#F7C1C1}.c-red>.ts{fill:#F09595}
+.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th,.c-green>.t{fill:#C0DD97}.c-green>.ts{fill:#97C459}
+.c-amber>rect{fill:#633806;stroke:#EF9F27}.c-amber>.th,.c-amber>.t{fill:#FAC775}.c-amber>.ts{fill:#EF9F27}}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.step-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.step-buttons button{min-width:38px}
+.panel{background:var(--surface-2);border:.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:14px;box-shadow:0 2px 8px var(--shadow)}
+.panel h3{font-size:15px;margin:0 0 5px;font-weight:600}
+.panel p{font-size:14px;color:var(--text-secondary);margin:4px 0}
+.data-hand{display:inline-block;background:var(--bg-success);color:var(--text-success);border-radius:999px;padding:3px 10px;font-size:13px;margin:3px 0}
+.decision{font-size:12px;color:var(--text-accent);margin-top:7px}
+.flow{fill:none;stroke:var(--flow);stroke-width:1.8;marker-end:url(#arrow);transition:opacity .2s}
+.flow.dim{opacity:.12}
+.flow.active{opacity:1;stroke-dasharray:7 5;animation:move 1s linear infinite}
+@keyframes move{to{stroke-dashoffset:-24}}
+.legend{font-size:13px;color:var(--text-secondary);margin:8px 0}
+@media (prefers-reduced-motion:reduce){.flow.active{animation:none}}
+@media (max-width:520px){header,main{padding-left:12px;padding-right:12px}.panel{padding:10px}button{font-size:12px;padding:5px 8px}}
+</style>
+</head>
+<body>
+<header>
+<a href="../../concept-agent-loop.md">&larr; Back to the agent-loop tutorial</a>
+<h1>Diagram 2: Follow the messages</h1>
+<p>Watch the conversation grow from a question to a correlated tool result and final answer. Tutorial sections: Parts 2 and 5.</p>
+</header>
+<main>
+<div class="widget">
+<h2 class="sr-only">Interactive message history. Follow the user question, model tool request, Python result, correlated tool message, and final model response.</h2>
+<div class="step-buttons" aria-label="Message steps">
+<button type="button" class="message-step active" data-step="0">1</button>
+<button type="button" class="message-step" data-step="1">2</button>
+<button type="button" class="message-step" data-step="2">3</button>
+<button type="button" class="message-step" data-step="3">4</button>
+<button type="button" class="message-step" data-step="4">5</button>
+<button type="button" id="message-previous" aria-label="Previous message step">&larr; Previous</button>
+<button type="button" id="message-next" aria-label="Next message step">Next &rarr;</button>
+</div>
+<p class="legend" id="message-step-label">Step 1 of 5: Start the conversation</p>
+<svg viewBox="0 0 680 430" role="img" aria-labelledby="messages-title messages-desc">
+<title id="messages-title">How agent message history grows</title>
+<desc id="messages-desc">Five cards show the initial messages, a model tool request, Python output, a correlated tool message, and the final model answer.</desc>
+<defs><marker id="message-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--flow)"/></marker></defs>
+<path d="M340 94 V108" stroke="var(--flow)" marker-end="url(#message-arrow)"/>
+<path d="M340 164 V178" stroke="var(--flow)" marker-end="url(#message-arrow)"/>
+<path d="M340 234 V248" stroke="var(--flow)" marker-end="url(#message-arrow)"/>
+<path d="M340 304 V318" stroke="var(--flow)" marker-end="url(#message-arrow)"/>
+<g class="node message-node c-gray active" data-index="0" tabindex="0" role="button" aria-label="Explain initial messages">
+<rect x="70" y="40" width="540" height="54" rx="8"/>
+<text x="95" y="63" class="th">Instructions + question</text>
+<text x="95" y="82" class="ts">SystemMessage + HumanMessage</text>
+<text x="585" y="73" text-anchor="end" class="ts">San Francisco</text>
+</g>
+<g class="node message-node c-purple dim" data-index="1" tabindex="0" role="button" aria-label="Explain model tool request">
+<rect x="70" y="110" width="540" height="54" rx="8"/>
+<text x="95" y="133" class="th">Tool request</text>
+<text x="95" y="152" class="ts">AIMessage: name + arguments + ID</text>
+<text x="585" y="143" text-anchor="end" class="ts">get_weather</text>
+</g>
+<g class="node message-node c-green dim" data-index="2" tabindex="0" role="button" aria-label="Explain Python result">
+<rect x="70" y="180" width="540" height="54" rx="8"/>
+<text x="95" y="203" class="th">Python result</text>
+<text x="95" y="222" class="ts">Function output, not a message yet</text>
+<text x="585" y="213" text-anchor="end" class="ts">sunny</text>
+</g>
+<g class="node message-node c-teal dim" data-index="3" tabindex="0" role="button" aria-label="Explain correlated tool message">
+<rect x="70" y="250" width="540" height="54" rx="8"/>
+<text x="95" y="273" class="th">Correlated result</text>
+<text x="95" y="292" class="ts">ToolMessage: result + same request ID</text>
+<text x="585" y="283" text-anchor="end" class="ts">IDs match</text>
+</g>
+<g class="node message-node c-amber dim" data-index="4" tabindex="0" role="button" aria-label="Explain final model response">
+<rect x="70" y="320" width="540" height="54" rx="8"/>
+<text x="95" y="343" class="th">Final response</text>
+<text x="95" y="362" class="ts">AIMessage: answer + no tool calls</text>
+<text x="585" y="353" text-anchor="end" class="ts">stop</text>
+</g>
+</svg>
+<div class="panel" aria-live="polite">
+<span class="data-hand" id="message-data">Data in hand: instructions + San Francisco question</span>
+<h3 id="message-detail-title">Start the conversation</h3>
+<p id="message-detail-text">The system instruction encourages tool use. The human message supplies the city and task.</p>
+<p class="decision" id="message-decision">Decisions: AD-01, AD-05</p>
+</div>
+<p class="legend">Watch step 3 carefully: Python creates a result, then step 4 packages it as a ToolMessage.</p>
+</div>
+<script>
+(function(){
+  const steps=[
+    {label:'Start the conversation',data:'instructions + San Francisco question',text:'The system instruction encourages tool use. The human message supplies the city and task.',decision:'AD-01, AD-05'},
+    {label:'Add the model request',data:'get_weather + city argument + request ID',text:'Append the AIMessage even if its visible content is empty. Its structured tool_calls payload carries the request.',decision:'AD-04, AD-06'},
+    {label:'Run Python',data:'It\'s always sunny in San Francisco!',text:'The function executes in application code. The returned string exists, but it is not yet part of the conversation.',decision:'AD-02, AD-08'},
+    {label:'Add the tool result',data:'weather text + the same request ID',text:'Create a ToolMessage with tool_call_id copied from the request. The next model invocation can now use the result.',decision:'AD-06, AD-07'},
+    {label:'Add the final answer',data:'natural-language answer + complete history',text:'The model returns no more tool calls, so the loop stops. Printing the history reveals every transition.',decision:'AD-09, AD-12'}
+  ];
+  let current=0;
+  const nodes=Array.from(document.querySelectorAll('.message-node'));
+  function render(){
+    nodes.forEach((n,i)=>{n.classList.toggle('active',i===current);n.classList.toggle('dim',i!==current);});
+    document.querySelectorAll('.message-step').forEach((b,i)=>{b.classList.toggle('active',i===current);b.setAttribute('aria-pressed',i===current?'true':'false');});
+    const s=steps[current];
+    document.getElementById('message-step-label').textContent='Step '+(current+1)+' of 5: '+s.label;
+    document.getElementById('message-data').textContent='Data in hand: '+s.data;
+    document.getElementById('message-detail-title').textContent=s.label;
+    document.getElementById('message-detail-text').textContent=s.text;
+    document.getElementById('message-decision').textContent='Decisions: '+s.decision;
+    document.getElementById('message-previous').disabled=current===0;
+    document.getElementById('message-next').disabled=current===steps.length-1;
+  }
+  document.querySelectorAll('.message-step').forEach(b=>b.addEventListener('click',()=>{current=Number(b.dataset.step);render();}));
+  document.getElementById('message-previous').addEventListener('click',()=>{if(current>0){current--;render();}});
+  document.getElementById('message-next').addEventListener('click',()=>{if(current<steps.length-1){current++;render();}});
+  nodes.forEach(n=>{
+    function select(){current=Number(n.dataset.index);render();}
+    n.addEventListener('click',select);
+    n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});
+  });
+  render();
+})();
+</script>
+</main>
+</body>
+</html>

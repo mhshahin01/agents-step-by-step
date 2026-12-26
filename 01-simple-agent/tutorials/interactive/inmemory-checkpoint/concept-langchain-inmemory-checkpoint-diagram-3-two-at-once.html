@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InMemorySaver: Two messages at once</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-danger:#FCEBEB;--text-danger:#A32D2D;--bg-warning:#FAEEDA;--text-warning:#854F0B;--radius:8px;--t:#8A8880}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-danger:#791F1F;--text-danger:#F7C1C1;--bg-warning:#633806;--text-warning:#FAC775;--t:#9C9A92}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+header,main{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding-top:24px}
+header a{color:var(--text-accent);font-size:14px;text-decoration:none}
+h1{font-size:22px;font-weight:500;margin:12px 0 4px}
+header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}
+main{padding-bottom:40px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}
+button:hover{background:var(--surface-1)}
+input[type=checkbox],input[type=range]{accent-color:#378ADD}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg text{font-family:inherit}
+.t{font-size:14px;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.box{fill:var(--surface-1);stroke:var(--border-strong)}
+.node{cursor:pointer}
+.node:hover>rect{stroke-width:1.5}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th,.c-teal>.t{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th,.c-purple>.t{fill:#3C3489}.c-purple>.ts{fill:#534AB7}
+.c-red>rect{fill:#FCEBEB;stroke:#A32D2D}.c-red>.th,.c-red>.t{fill:#791F1F}.c-red>.ts{fill:#A32D2D}
+.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th,.c-green>.t{fill:#27500A}.c-green>.ts{fill:#3B6D11}
+.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th,.c-amber>.t{fill:#633806}.c-amber>.ts{fill:#854F0B}
+@media (prefers-color-scheme:dark){
+.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th,.c-gray>.t{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}
+.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th,.c-teal>.t{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}
+.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th,.c-purple>.t{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}
+.c-red>rect{fill:#791F1F;stroke:#F09595}.c-red>.th,.c-red>.t{fill:#F7C1C1}.c-red>.ts{fill:#F09595}
+.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th,.c-green>.t{fill:#C0DD97}.c-green>.ts{fill:#97C459}
+.c-amber>rect{fill:#633806;stroke:#EF9F27}.c-amber>.th,.c-amber>.t{fill:#FAC775}.c-amber>.ts{fill:#EF9F27}}
+</style>
+</head>
+<body>
+<header>
+<a href="../../concept-langchain-inmemory-checkpoint.md">&larr; Back to the tutorial (concept-langchain-inmemory-checkpoint.md)</a>
+<h1>Diagram 3: Two messages at once</h1>
+<p>Step through both versions and compare what is left in the saved thread at the end. Tutorial sections: Part 6 and Part 7.</p>
+</header>
+<main>
+<h2 class="sr-only">Step through two requests on the same thread and see how one message is lost, and how a lock prevents it.</h2>
+<div id="q-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px"></div>
+<svg width="100%" viewBox="0 0 680 236" role="img"><title>Two requests on one thread</title><desc>Request A on the left and request B on the right both use the saved thread in the middle.</desc>
+<g id="q-a"><rect class="box" x="12" y="12" width="184" height="212" rx="12" stroke-width="0.5"/><text class="th" x="104" y="36" text-anchor="middle">Request A</text><text class="ts" x="104" y="54" text-anchor="middle" id="q-at"></text></g>
+<g id="q-s"><rect class="box" x="248" y="12" width="184" height="212" rx="12" stroke-width="0.5"/><text class="th" x="340" y="36" text-anchor="middle">Saved thread</text><text class="ts" x="340" y="54" text-anchor="middle">chat-1</text></g>
+<g id="q-b"><rect class="box" x="484" y="12" width="184" height="212" rx="12" stroke-width="0.5"/><text class="th" x="576" y="36" text-anchor="middle">Request B</text><text class="ts" x="576" y="54" text-anchor="middle" id="q-bt"></text></g>
+<g id="q-rows"></g><g id="q-arr"></g>
+</svg>
+<div style="display:flex;align-items:center;gap:8px;margin:12px 0 8px"><button id="q-prev">&larr; Back</button><button id="q-next">Next &rarr;</button><span id="q-pos" style="font-size:13px;color:var(--text-secondary)"></span></div>
+<p id="q-note" aria-live="polite" aria-atomic="true" style="font-size:14px;line-height:1.6;margin:0;min-height:68px;color:var(--text-primary)"></p>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;return e}
+var O=['Hello','Hi, how can I help?'],F=['My order is A1','Noted: A1.'],G=['Cancel it, please','Cancelled.'];
+var runs=[
+{n:'At the same time',s:[
+['has not started',[],O,[],'has not started','','','The thread already holds one question and one answer.'],
+['loaded 2 messages',O,O,[],'has not started','al','','Request A loads the saved copy.'],
+['is working',O,O,O,'loaded 2 messages','','bl','Request B arrives before A is done. It loads the same old copy.'],
+['saved 4 messages',O.concat(F),O.concat(F),O,'is working','as','','A adds its message and the answer, then saves.'],
+['is finished',O.concat(F),O.concat(G),O.concat(G),'saved 4 messages','','bs','B adds its own message to the old copy and saves. "My order is A1" is no longer in the thread. No error is shown.']]},
+{n:'One at a time (lock)',s:[
+['has not started',[],O,[],'has not started','','','Same start.'],
+['has the lock',O,O,[],'waits','al','','A takes the lock for chat-1 and loads the copy. B has to wait.'],
+['saved, lock released',O.concat(F),O.concat(F),[],'waits','as','','A saves its result and releases the lock.'],
+['is finished',O.concat(F),O.concat(F),O.concat(F),'has the lock','','bl','Now B loads the new copy, which includes A\u2019s message.'],
+['is finished',O.concat(F),O.concat(F,G),O.concat(F,G),'saved, lock released','','bs','Both messages are kept (AD-05). B waited a little longer, which is the price.']]}];
+var ri=0,si=0;
+runs.forEach(function(r,i){var b=document.createElement('button');b.textContent=r.n;b.onclick=function(){ri=i;si=0;draw()};$('q-tabs').appendChild(b)});
+function rows(x,l,hot){l.forEach(function(t,i){var y=70+25*i,mineA=F.indexOf(t)>=0,mineB=G.indexOf(t)>=0;
+$('q-rows').appendChild(el('rect',{x:x+10,y:y,width:164,height:21,rx:4,style:'fill:'+(mineA?'var(--bg-accent)':mineB?'var(--bg-warning)':'var(--surface-2)')}));
+$('q-rows').appendChild(el('text',{'class':'ts',x:x+18,y:y+15,style:'fill:'+(mineA?'var(--text-accent)':mineB?'var(--text-warning)':'var(--text-secondary)')},t))})}
+function arrow(x1,x2,t){var d=x2>x1?-1:1;$('q-arr').appendChild(el('path',{d:'M'+x1+' 116 L'+x2+' 116 M'+(x2+d*6)+' 112 L'+x2+' 116 L'+(x2+d*6)+' 120',fill:'none',stroke:'#378ADD','stroke-width':1.5}));$('q-arr').appendChild(el('text',{'class':'ts',x:(x1+x2)/2,y:106,'text-anchor':'middle'},t))}
+function draw(){var st=runs[ri].s,s=st[si];
+[].forEach.call($('q-tabs').children,function(b,i){var on=i===ri;b.setAttribute('aria-pressed',on);b.style.background=on?'var(--bg-accent)':'';b.style.color=on?'var(--text-accent)':''});
+$('q-rows').textContent='';$('q-arr').textContent='';$('q-at').textContent=s[0];$('q-bt').textContent=s[4];
+rows(12,s[1]);rows(248,s[2]);rows(484,s[3]);
+if(s[5]==='al')arrow(244,200,'load');if(s[5]==='as')arrow(200,244,'save');if(s[6]==='bl')arrow(436,480,'load');if(s[6]==='bs')arrow(480,436,'save');
+$('q-pos').textContent='Step '+(si+1)+' of '+st.length;$('q-note').textContent=s[7]}
+$('q-prev').onclick=function(){if(si>0){si--;draw()}};
+$('q-next').onclick=function(){si=si<runs[ri].s.length-1?si+1:0;draw()};
+draw()})();
+</script>
+</main>
+</body>
+</html>

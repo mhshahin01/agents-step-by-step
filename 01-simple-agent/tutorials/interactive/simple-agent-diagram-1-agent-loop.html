@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple agent loop</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-danger:#FCEBEB;--text-danger:#A32D2D;--bg-warning:#FAEEDA;--text-warning:#854F0B;--radius:8px;--t:#8A8880}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-danger:#791F1F;--text-danger:#F7C1C1;--bg-warning:#633806;--text-warning:#FAC775;--t:#9C9A92}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+header,main{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding-top:24px}
+header a{color:var(--text-accent);font-size:14px;text-decoration:none}
+h1{font-size:22px;font-weight:500;margin:12px 0 4px}
+header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}
+main{padding-bottom:40px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}
+button:hover{background:var(--surface-1)}
+button.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.step-buttons{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.diagram{border:.5px solid var(--border);border-radius:var(--radius);background:var(--surface-2);overflow:hidden}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit}
+.t{font-size:14px;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.box{fill:var(--surface-1);stroke:var(--border-strong)}
+.node{cursor:pointer;opacity:.32;transition:opacity .2s}
+.node.active{opacity:1}
+.node:hover>rect{stroke-width:1.5}
+.flow{fill:none;stroke:var(--text-accent);stroke-width:2;stroke-dasharray:6 5;opacity:0;animation:move 1s linear infinite}
+.flow.active{opacity:1}
+@keyframes move{to{stroke-dashoffset:-11}}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th,.c-teal>.t{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th,.c-purple>.t{fill:#3C3489}.c-purple>.ts{fill:#534AB7}
+.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th,.c-green>.t{fill:#27500A}.c-green>.ts{fill:#3B6D11}
+@media (prefers-color-scheme:dark){
+.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th,.c-gray>.t{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}
+.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th,.c-teal>.t{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}
+.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th,.c-purple>.t{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}
+.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th,.c-green>.t{fill:#C0DD97}.c-green>.ts{fill:#97C459}}
+.explanation{margin-top:14px;padding:12px 14px;border-left:3px solid var(--border-accent);background:var(--surface-1);border-radius:0 var(--radius) var(--radius) 0}
+.explanation h2{font-size:16px;margin:0 0 4px}
+.explanation p{margin:0;color:var(--text-secondary);font-size:14px}
+.data-in-hand{display:inline-block;margin-top:10px;padding:3px 9px;border-radius:12px;background:var(--bg-success);color:var(--text-success);font-size:13px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+<a href="../concept-simple-agent.md">&larr; Back to the simple agent tutorial</a>
+<h1>Diagram 1: Follow the simple agent loop</h1>
+<p>Step through a weather question, then select any box to inspect its role. Tutorial sections: agent loop and implementation.</p>
+</header>
+<main>
+<h2 class="sr-only">An interactive stepper shows a user question moving through the LangChain agent harness, ChatOllama, and the weather tool before the final response returns.</h2>
+<div class="step-buttons" aria-label="Choose a step">
+<button type="button" data-step="0" class="active">1. Question</button>
+<button type="button" data-step="1">2. Prompt</button>
+<button type="button" data-step="2">3. Tool call</button>
+<button type="button" data-step="3">4. Run tool</button>
+<button type="button" data-step="4">5. Tool result</button>
+<button type="button" data-step="5">6. Response</button>
+</div>
+<div class="diagram">
+<svg viewBox="0 0 680 330" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Simple LangChain weather agent loop</title>
+<desc id="svg-desc">The user, agent harness, local model, and weather tool exchange a question, tool call, tool result, and final response.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--text-accent)"/></marker>
+</defs>
+<path id="flow-0" class="flow active" d="M140 110 H225" marker-end="url(#arrow)"/>
+<path id="flow-1" class="flow" d="M375 110 H485" marker-end="url(#arrow)"/>
+<path id="flow-2" class="flow" d="M485 145 H375" marker-end="url(#arrow)"/>
+<path id="flow-3" class="flow" d="M300 160 V225" marker-end="url(#arrow)"/>
+<path id="flow-4" class="flow" d="M390 260 H555 V160" marker-end="url(#arrow)"/>
+<path id="flow-5" class="flow" d="M555 80 V35 H70 V80" marker-end="url(#arrow)"/>
+<g class="node c-gray active" id="node-user" data-node="user" tabindex="0" role="button" aria-label="Explain the user">
+<rect class="box" x="20" y="80" width="120" height="80" rx="8"/>
+<text class="th" x="70" y="112" text-anchor="middle">Learner</text>
+<text class="ts" x="70" y="135" text-anchor="middle">User message</text>
+</g>
+<g class="node c-teal active" id="node-harness" data-node="harness" tabindex="0" role="button" aria-label="Explain the agent harness">
+<rect class="box" x="225" y="80" width="150" height="80" rx="8"/>
+<text class="th" x="300" y="108" text-anchor="middle">Agent harness</text>
+<text class="ts" x="300" y="131" text-anchor="middle">create_agent</text>
+<text class="ts" x="300" y="148" text-anchor="middle">AD-03</text>
+</g>
+<g class="node c-purple" id="node-model" data-node="model" tabindex="0" role="button" aria-label="Explain the local model">
+<rect class="box" x="485" y="80" width="140" height="80" rx="8"/>
+<text class="th" x="555" y="108" text-anchor="middle">Local model</text>
+<text class="ts" x="555" y="131" text-anchor="middle">ChatOllama</text>
+<text class="ts" x="555" y="148" text-anchor="middle">AD-01, AD-02</text>
+</g>
+<g class="node c-green" id="node-tool" data-node="tool" tabindex="0" role="button" aria-label="Explain the weather tool">
+<rect class="box" x="250" y="225" width="140" height="70" rx="8"/>
+<text class="th" x="320" y="253" text-anchor="middle">Weather tool</text>
+<text class="ts" x="320" y="275" text-anchor="middle">get_weather, AD-04</text>
+</g>
+</svg>
+</div>
+<div class="controls">
+<button type="button" id="previous">&larr; Previous</button>
+<button type="button" id="next">Next &rarr;</button>
+</div>
+<section class="explanation" aria-live="polite">
+<h2 id="explanation-title">1. The learner asks a question</h2>
+<p id="explanation-text">The script builds a user message asking about San Francisco and passes it to the agent. See AD-08 for the message format.</p>
+<span class="data-in-hand" id="data-label">Data in hand: weather question</span>
+</section>
+</main>
+<script>
+const steps = [
+  {title:"1. The learner asks a question",text:"The script builds a user message asking about San Francisco and passes it to the agent. See AD-08 for the message format.",data:"Data in hand: weather question",nodes:["user","harness"]},
+  {title:"2. The harness prompts the model",text:"The harness combines the system prompt, user message, and tool schema. ChatOllama sends this request to the selected local model. See AD-03 and AD-07.",data:"Data in hand: prompt plus tool schema",nodes:["harness","model"]},
+  {title:"3. The model selects a tool",text:"The model returns a structured call to get_weather with San Francisco as the argument. The model does not run Python itself. See AD-05.",data:"Data in hand: get_weather(city='San Francisco')",nodes:["model","harness"]},
+  {title:"4. The harness runs Python",text:"The agent harness executes the local get_weather function. Its deterministic result needs no external weather service. See AD-04.",data:"Data in hand: sunny forecast",nodes:["harness","tool"]},
+  {title:"5. The model receives the result",text:"The tool message is added to the conversation. The model now has evidence for its final answer. See AD-08.",data:"Data in hand: question plus tool result",nodes:["tool","model","harness"]},
+  {title:"6. The learner receives the response",text:"The model writes the final response. The program prints the final message's content_blocks so text and other block types retain their structure. See AD-09.",data:"Data in hand: final response",nodes:["model","harness","user"]}
+];
+const nodeExplanations = {
+  user:{title:"Learner: starts and receives the run",text:"The learner runs the script with its hard-coded question. The final response prints in the same terminal.",data:"Role: input and output"},
+  harness:{title:"Agent harness: coordinates the loop",text:"create_agent connects messages, model calls, tool selection, and tool execution. LangGraph powers this harness underneath. See AD-03.",data:"Role: coordination"},
+  model:{title:"ChatOllama: selects and explains",text:"The local open-weight model decides which tool to call and writes the final response. It does not execute the Python function. See AD-01 and AD-02.",data:"Role: reasoning and language"},
+  tool:{title:"get_weather: supplies deterministic data",text:"This Python function returns a fixed forecast. Its name, type hint, and docstring help the model understand how to call it. See AD-04 and AD-05.",data:"Role: grounded tool result"}
+};
+let currentStep = 0;
+function showStep(index){
+  currentStep = Math.max(0,Math.min(steps.length - 1,index));
+  const step = steps[currentStep];
+  document.querySelectorAll("[data-step]").forEach(button => button.classList.toggle("active",Number(button.dataset.step) === currentStep));
+  document.querySelectorAll(".flow").forEach(flow => flow.classList.remove("active"));
+  document.getElementById(`flow-${currentStep}`).classList.add("active");
+  document.querySelectorAll(".node").forEach(node => node.classList.toggle("active",step.nodes.includes(node.id.replace("node-",""))));
+  document.getElementById("explanation-title").textContent = step.title;
+  document.getElementById("explanation-text").textContent = step.text;
+  document.getElementById("data-label").textContent = step.data;
+}
+function showNode(name){
+  const node = nodeExplanations[name];
+  document.getElementById("explanation-title").textContent = node.title;
+  document.getElementById("explanation-text").textContent = node.text;
+  document.getElementById("data-label").textContent = node.data;
+}
+document.querySelectorAll("[data-step]").forEach(button => button.addEventListener("click",() => showStep(Number(button.dataset.step))));
+document.querySelectorAll("[data-node]").forEach(node => {
+  node.addEventListener("click",() => showNode(node.dataset.node));
+  node.addEventListener("keydown",event => {if(event.key === "Enter" || event.key === " "){event.preventDefault();showNode(node.dataset.node);}});
+});
+document.getElementById("previous").addEventListener("click",() => showStep(currentStep - 1));
+document.getElementById("next").addEventListener("click",() => showStep(currentStep + 1));
+</script>
+</body>
+</html>

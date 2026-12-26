@@ -114,7 +114,7 @@ The roadmap can evolve as the modules develop. Each folder adds complexity progr
 
 ### Resume protocol for another agent
 
-1. Read this checkpoint, [AGENTS.md](AGENTS.md), and the current [agent-loop README](02-agent-loop/tutorials/README.md).
+1. Read this checkpoint, `AGENTS.md`, and the current [agent-loop README](02-agent-loop/tutorials/README.md).
 2. Implement only the next uncompleted module. Preserve earlier files and any learner edits.
 3. Keep code minimal and add clear explanatory comments. Use top-level scripts without `main()` or CLI machinery unless the lesson teaches those concepts.
 4. Keep module filenames prefixed `N-` in story order. Create a lesson `README.md` for each new folder and explain how the example evolves.
@@ -243,7 +243,7 @@ agents-step-by-step/
 │       └── README.md                # Side-by-side comparison
 ├── docs/                            # Design and implementation records
 ├── .gitignore                       # Ignored environments, caches, and local settings
-├── AGENTS.md                        # Conventions for future modules and contributors
+├── AGENTS.md                        # Local contributor rules, ignored by Git
 ├── pyproject.toml                   # Shared UV project and dependencies
 └── uv.lock                          # Reproducible dependency resolution
 ```
@@ -252,7 +252,7 @@ Folders named `03-tracing` and later are planned and will appear as they are imp
 
 ## Conventions for the next module
 
-Read [AGENTS.md](AGENTS.md) before changing the project. Preserve the numbered folder and module order, add one main concept at a time, use UV, update the tutorials with code changes, and verify the exact learner commands.
+Read `AGENTS.md` before changing the project. Preserve the numbered folder and module order, add one main concept at a time, use UV, update the tutorials with code changes, and verify the exact learner commands.
 
 ## Official references
 

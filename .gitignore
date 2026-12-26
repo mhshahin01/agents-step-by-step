@@ -6,3 +6,4 @@ __pycache__/
 !.env.example
 .superpowers/
 .github/modernize/.runtime/
+AGENTS.md

@@ -9,7 +9,7 @@ Build confidence with the core agent concepts through ten small Python modules. 
 3. Run modules from the repository root with the commands shown in the map.
 4. Inspect the printed messages and state, then try the experiments in the tutorial.
 
-For installation, Ollama, and the shared model setup, see the [root prerequisites](../README.md#prerequisites) and [quick start](../README.md#quick-start).
+For installation, Ollama, and the shared model setup, see the [root prerequisites](../README.md#prerequisites) and [quick start](../README.md#quick-start). If you are new to model initialization, prompts, context, or memory, begin with the [quick-intro folder guide](../00-quick-intro/quick-intro-readme.md).
 
 ## Module map
 

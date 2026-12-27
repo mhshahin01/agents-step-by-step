@@ -18,6 +18,7 @@ The golden rule is to keep every example simple, clear, and easy to understand.
 - [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) for checkpoint memory and explicit workflows
 - [Pydantic](https://docs.pydantic.dev/latest/) for validated structured responses
 - [Ollama](https://ollama.com/) for local open-weight models such as Gemma and Qwen
+- Optional [OpenAI](https://docs.langchain.com/oss/python/integrations/chat/openai) and [Anthropic](https://docs.langchain.com/oss/python/integrations/chat/anthropic) integrations for comparing hosted model calls
 - [UV](https://docs.astral.sh/uv/) for Python dependency and environment management
 - [LangSmith](https://docs.langchain.com/langsmith/home) or [Langfuse](https://langfuse.com/docs) for optional tracing, evaluation, and debugging
 
@@ -27,14 +28,24 @@ This README is the canonical roadmap and session checkpoint for the series. Less
 
 ### Current checkpoint
 
-- **Completed:** `01-simple-agent`, modules `1-` through `10-`, and `02-agent-loop`, modules `1-` through `2-`.
-- **Session status:** paused while the learner studies `01-simple-agent` and `02-agent-loop`.
-- **Next coding task:** create `03-tracing` and its first module, `code/1-langsmith_tracing.py`, after the learner resumes the series.
+- **Completed:** `00-quick-intro`, modules `1-` through `3-`, `01-simple-agent`, modules `1-` through `10-`, `02-agent-loop`, modules `1-` through `2-`, and `03-tracing`, modules `1-` through `2-`.
+- **Session status:** the local `00-quick-intro` example and both local `03-tracing` examples are verified. Hosted model calls and hosted traces await optional provider credentials.
+- **Next coding task:** create `04-langgraph-workflow` and its first module, `code/1-state_graph.py`.
 - **Current model:** `gemma4:e4b` through Ollama.
-- **Current direct dependencies:** `langchain`, `langchain-ollama`, `langgraph`, and `pydantic`.
+- **Current direct dependencies:** `langchain`, `langchain-anthropic`, `langchain-ollama`, `langchain-openai`, `langgraph`, `langfuse`, `pydantic`, and `python-dotenv`.
 - **Status convention:** modules appear here as completed only after their code, tutorial, links, and real local-model verification pass.
 
 When resuming, continue with the next task rather than recreating completed modules.
+
+### Completed: `00-quick-intro`
+
+| Module | New capability | Run from the repository root |
+| --- | --- | --- |
+| [`1-initialize_model.py`](00-quick-intro/code/1-initialize_model.py) | Initialize and invoke a local Gemma chat model with `init_chat_model` or `ChatOllama` | `uv run python 00-quick-intro/code/1-initialize_model.py` |
+| [`2-openai_model.py`](00-quick-intro/code/2-openai_model.py) | Make the same direct call with an optional hosted OpenAI model | `uv run python 00-quick-intro/code/2-openai_model.py` |
+| [`3-anthropic_model.py`](00-quick-intro/code/3-anthropic_model.py) | Make the same direct call with an optional hosted Anthropic model | `uv run python 00-quick-intro/code/3-anthropic_model.py` |
+
+Start with the [quick-intro folder guide](00-quick-intro/quick-intro-readme.md). The [agent-foundations tutorial](00-quick-intro/tutorials/concept-agent-foundations.md) explains models, prompts, messages, context, tools, agents, state, and memory, with two interactive diagrams. The local Ollama module was verified with a real model call. OpenAI and Anthropic calls require optional accounts and API keys.
 
 ### Completed: `01-simple-agent`
 
@@ -62,23 +73,23 @@ Start with the [simple-agent folder guide](01-simple-agent/simple-agent-readme.m
 
 Start with the [agent-loop folder guide](02-agent-loop/agent-loop-readme.md). The side-by-side code and responsibility comparison is in the [agent-loop README](02-agent-loop/tutorials/README.md).
 
+### Completed: `03-tracing`
+
+| Module | New capability | Run from the repository root |
+| --- | --- | --- |
+| [`1-langsmith_tracing.py`](03-tracing/code/1-langsmith_tracing.py) | Optional automatic LangSmith tracing through environment variables | `uv run python 03-tracing/code/1-langsmith_tracing.py` |
+| [`2-langfuse_tracing.py`](03-tracing/code/2-langfuse_tracing.py) | Optional Langfuse callbacks with explicit activation and event flushing | `uv run python 03-tracing/code/2-langfuse_tracing.py` |
+
+Start with the [tracing folder guide](03-tracing/tracing-readme.md). Setup, comparisons, troubleshooting, and the interactive observability diagram are in the [tracing tutorial](03-tracing/tutorials/concept-tracing.md). The [LangSmith deep dive](03-tracing/tutorials/concept-langsmith.md) adds trace concepts, `.env` configuration, and Langfuse tradeoffs by use case. Both modules were verified locally without credentials. Hosted traces require optional account setup.
+
 ### Next folders
 
-#### `03-tracing` (next)
-
-**Goal:** make agent execution observable without changing core behavior.
-
-1. `1-langsmith_tracing.py`: add optional LangSmith tracing to an existing agent using environment variables. Inspect model calls, tool calls, results, and latency.
-2. `2-langfuse_tracing.py`: add Langfuse as an alternative tracing backend and compare the two views.
-
-**Verification:** the core example runs without tracing credentials. When credentials are available, confirm the expected model and tool steps appear in a trace.
-
-#### `04-langgraph-workflow`
+#### `04-langgraph-workflow` (next)
 
 **Goal:** make orchestration explicit after using `create_agent`.
 
 1. `1-state_graph.py`: introduce `StateGraph`, state, nodes, and edges with a small weather workflow.
-2. `2-memory_workflow.py`: connect explicit workflow state with the checkpoint-memory concepts from module 9.
+2. `2-memory_workflow.py`: connect explicit workflow state with the checkpoint-memory concepts from `01-simple-agent/code/10-langchain_memory.py`.
 
 **Verification:** run the graph and inspect state transitions, final state, and any tool calls.
 
@@ -114,10 +125,10 @@ The roadmap can evolve as the modules develop. Each folder adds complexity progr
 
 ### Resume protocol for another agent
 
-1. Read this checkpoint, `AGENTS.md`, and the current [agent-loop README](02-agent-loop/tutorials/README.md).
+1. Read this checkpoint, `AGENTS.md`, and the relevant lesson folder guide and tutorial.
 2. Implement only the next uncompleted module. Preserve earlier files and any learner edits.
 3. Keep code minimal and add clear explanatory comments. Use top-level scripts without `main()` or CLI machinery unless the lesson teaches those concepts.
-4. Keep module filenames prefixed `N-` in story order. Create a lesson `README.md` for each new folder and explain how the example evolves.
+4. Keep module filenames prefixed `N-` in story order. Create a root `<use-case>-readme.md` guide for each new folder and explain how the example evolves.
 5. Declare direct imports in `pyproject.toml` and run `uv sync` when dependencies change.
 6. Compile changed modules, exercise deterministic functions, and run the documented commands with a real local model where applicable.
 7. Update this plan and the current checkpoint only after verification passes. Include exact run commands and any unverified setup such as optional tracing credentials.
@@ -156,17 +167,23 @@ Run Python commands from the repository root unless a tutorial provides a lesson
 
    Keep that terminal open. Desktop installations may already run Ollama as a background service.
 
-4. In another terminal, run the first agent:
+4. In another terminal, run your first direct model call:
+
+   ```bash
+   uv run python 00-quick-intro/code/1-initialize_model.py
+   ```
+
+   The script runs from top to bottom and intentionally has no `main()` function or CLI arguments. It prints the initialized model classes and Gemma's response.
+
+5. Continue to the first agent, which adds a deterministic weather tool:
 
    ```bash
    uv run python 01-simple-agent/code/1-simple_agent.py
    ```
 
-   The script runs from top to bottom and intentionally has no `main()` function or CLI arguments.
+6. Try another city by replacing `San Francisco` in the user message inside `01-simple-agent/code/1-simple_agent.py`, then rerun the script.
 
-5. Try another city by replacing `San Francisco` in the user message inside `01-simple-agent/code/1-simple_agent.py`, then rerun the script.
-
-The weather tool is deterministic, so the first lesson needs no weather API or API key.
+The local introduction needs no model API key. The optional OpenAI and Anthropic examples in `00-quick-intro` use hosted credentials and may incur charges. The weather tool needs no weather API or API key.
 
 ## Choose another local model
 
@@ -184,32 +201,48 @@ model=ChatOllama(model="qwen3:8b", temperature=0),
 
 Run the module again. You can inspect installed tags with `ollama list`.
 
-## Optional LangSmith tracing
+## Optional hosted tracing
 
-Local execution does not require LangSmith. To inspect supported agent runs, create a LangSmith API key and set these variables before running a module.
+Local execution does not require LangSmith or Langfuse credentials. To enable hosted tracing, copy the sample configuration and add your own keys to `.env`.
 
 Windows PowerShell:
 
 ```powershell
-$env:LANGSMITH_TRACING = "true"
-$env:LANGSMITH_API_KEY = "your-api-key"
-$env:LANGSMITH_PROJECT = "agents-step-by-step"
+Copy-Item .env-sample .env
 ```
 
 macOS or Linux:
 
 ```bash
-export LANGSMITH_TRACING="true"
-export LANGSMITH_API_KEY="your-api-key"
-export LANGSMITH_PROJECT="agents-step-by-step"
+cp .env-sample .env
 ```
 
-Do not commit your API key or `.env` file. Tracing and Langfuse will be covered in `03-tracing`.
+For LangSmith, edit `.env` with your own values:
+
+```dotenv
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=your-api-key
+LANGSMITH_PROJECT=agents-step-by-step
+```
+
+Both tracing modules call `load_dotenv()` before reading their settings. Terminal environment variables override matching `.env` values. The sample keeps hosted tracing disabled by default.
+
+Do not commit your API key or `.env` file. Configuration for both backends is covered in the [tracing lesson](03-tracing/tracing-readme.md).
 
 ## Repository layout
 
 ```text
 agents-step-by-step/
+├── 00-quick-intro/
+│   ├── quick-intro-readme.md        # Folder purpose and module map
+│   ├── code/
+│   │   ├── 1-initialize_model.py    # Local Ollama model initialization and invocation
+│   │   ├── 2-openai_model.py        # Optional hosted OpenAI model
+│   │   └── 3-anthropic_model.py     # Optional hosted Anthropic model
+│   └── tutorials/
+│       ├── concept-agent-foundations.md
+│       └── interactive/
+│           └── agent-foundations/   # Request-path and building-block diagrams
 ├── 01-simple-agent/
 │   ├── simple-agent-readme.md       # Folder purpose and module map
 │   ├── code/
@@ -241,14 +274,26 @@ agents-step-by-step/
 │       │   └── agent-loop/          # Related execution and message diagrams
 │       ├── concept-agent-loop.md    # Guided study package and decision log
 │       └── README.md                # Side-by-side comparison
+├── 03-tracing/
+│   ├── tracing-readme.md            # Folder purpose and module map
+│   ├── code/
+│   │   ├── 1-langsmith_tracing.py
+│   │   └── 2-langfuse_tracing.py
+│   └── tutorials/
+│       ├── concept-tracing.md
+│       ├── concept-langsmith.md     # LangSmith concepts and backend tradeoffs
+│       └── interactive/
+│           ├── tracing/             # Observability path comparison
+│           └── langsmith/           # Trace flow and backend-fit diagrams
 ├── docs/                            # Design and implementation records
+├── .env-sample                      # Safe model and tracing configuration placeholders
 ├── .gitignore                       # Ignored environments, caches, and local settings
 ├── AGENTS.md                        # Local contributor rules, ignored by Git
 ├── pyproject.toml                   # Shared UV project and dependencies
 └── uv.lock                          # Reproducible dependency resolution
 ```
 
-Folders named `03-tracing` and later are planned and will appear as they are implemented.
+Folders named `04-langgraph-workflow` and later are planned and will appear as they are implemented.
 
 ## Conventions for the next module
 
@@ -257,6 +302,9 @@ Read `AGENTS.md` before changing the project. Preserve the numbered folder and m
 ## Official references
 
 - [LangChain Python overview](https://docs.langchain.com/oss/python/langchain/overview)
+- [LangChain models](https://docs.langchain.com/oss/python/langchain/models)
+- [LangChain OpenAI integration](https://docs.langchain.com/oss/python/integrations/chat/openai)
+- [LangChain Anthropic integration](https://docs.langchain.com/oss/python/integrations/chat/anthropic)
 - [LangChain structured output](https://docs.langchain.com/oss/python/langchain/structured-output)
 - [LangChain short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - [LangChain Ollama integration](https://docs.langchain.com/oss/python/integrations/chat/ollama)

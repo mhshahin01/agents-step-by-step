@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow a direct model call</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-danger:#FCEBEB;--text-danger:#A32D2D;--bg-warning:#FAEEDA;--text-warning:#854F0B;--flow:#185FA5;--radius:8px;--t:#8A8880}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-danger:#791F1F;--text-danger:#F7C1C1;--bg-warning:#633806;--text-warning:#FAC775;--flow:#B5D4F4;--t:#9C9A92}}
+*{box-sizing:border-box}body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}header,main{max-width:720px;margin:0 auto;padding:0 20px}header{padding-top:24px}header a{color:var(--text-accent);font-size:14px;text-decoration:none}h1{font-size:22px;font-weight:500;margin:12px 0 4px}header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}main{padding-bottom:40px}button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}button:hover{background:var(--surface-1)}button.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}button:focus-visible{outline:2px solid var(--border-accent);outline-offset:2px}button:disabled{opacity:.45;cursor:default}.controls{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.control-label{width:100%;font-size:13px;color:var(--text-secondary)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}svg text{font-family:inherit}.th{font-size:14px;font-weight:500;fill:var(--text-primary)}.ts{font-size:12px;fill:var(--text-secondary)}.node{cursor:pointer;transition:opacity .2s}.node.dim{opacity:.2}.node.complete{opacity:.72}.node.active{opacity:1}.node:hover>rect{stroke-width:1.5}.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th{fill:#444441}.c-gray>.ts{fill:#5F5E5A}.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th{fill:#3C3489}.c-purple>.ts{fill:#534AB7}.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th{fill:#27500A}.c-green>.ts{fill:#3B6D11}.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th{fill:#633806}.c-amber>.ts{fill:#854F0B}@media(prefers-color-scheme:dark){.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th{fill:#C0DD97}.c-green>.ts{fill:#97C459}.c-amber>rect{fill:#633806;stroke:#EF9F27}.c-amber>.th{fill:#FAC775}.c-amber>.ts{fill:#EF9F27}}.flow{fill:none;stroke:var(--flow);stroke-width:1.8;marker-end:url(#arrow);transition:opacity .2s}.flow.dim{opacity:.1}.flow.complete{opacity:.38}.flow.active{opacity:1;stroke-dasharray:7 5;animation:move 1s linear infinite}@keyframes move{to{stroke-dashoffset:-24}}.legend{font-size:13px;color:var(--text-secondary)}.panel{background:var(--surface-2);border:.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:12px}.panel h3{font-size:15px;margin:0 0 5px}.panel p{font-size:14px;color:var(--text-secondary);margin:4px 0}.chip{display:inline-block;background:var(--bg-success);color:var(--text-success);border-radius:999px;padding:3px 10px;font-size:13px;margin:0 5px 5px 0}.chip.info{background:var(--bg-accent);color:var(--text-accent)}.chip.warn{background:var(--bg-warning);color:var(--text-warning)}.decision{font-size:12px;color:var(--text-accent)}code{font-size:.92em}@media(prefers-reduced-motion:reduce){.flow.active{animation:none}}@media(max-width:520px){header,main{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<header><a href="../../concept-agent-foundations.md">&larr; Back to the agent-foundations tutorial</a><h1>Diagram 1: Follow a direct model call</h1><p>Choose a provider, then step from initialization to the printed response. Tutorial sections: Parts 1, 2, and 5.</p></header>
+<main><div class="widget">
+<h2 class="sr-only">Interactive direct model invocation. LangChain initializes a provider integration, sends one question, returns an AI message, and saves no conversation memory.</h2>
+<div class="controls" aria-label="Provider choices"><span class="control-label">Provider</span><button class="provider active" data-provider="ollama" aria-pressed="true">Ollama</button><button class="provider" data-provider="openai" aria-pressed="false">OpenAI</button><button class="provider" data-provider="anthropic" aria-pressed="false">Anthropic</button></div>
+<div class="controls" aria-label="Invocation steps"><span class="control-label">Execution</span><button class="step active" data-step="0">1 Initialize</button><button class="step" data-step="1">2 Invoke</button><button class="step" data-step="2">3 Send</button><button class="step" data-step="3">4 Generate</button><button class="step" data-step="4">5 Return</button><button class="step" data-step="5">6 Print</button><button id="previous">&larr; Previous</button><button id="next">Next &rarr;</button></div>
+<p class="legend" id="step-label">Step 1 of 6: Initialize the local chat model</p>
+<svg viewBox="0 0 680 350" role="img" aria-labelledby="title desc">
+<title id="title">Direct model request path</title><desc id="desc">The application initializes a LangChain chat model and invokes it. LangChain sends the request to a provider runtime and returns an AI message. The application prints its content without tools or saved memory.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--flow)"/></marker></defs>
+<path id="edge-init" class="flow active" d="M145 65H200"/><path id="edge-invoke" class="flow dim" d="M145 105C170 120 180 120 205 105"/><path id="edge-send" class="flow dim" d="M335 72H400"/><path id="edge-generate" class="flow dim" d="M400 108H335"/><path id="edge-return" class="flow dim" d="M265 110V235"/><path id="edge-print" class="flow dim" d="M335 270H400"/><path id="edge-config" class="flow dim" d="M145 270C180 250 180 155 215 110"/>
+<text x="151" y="51" class="ts">initialize</text><text x="344" y="58" class="ts">request</text><text x="342" y="128" class="ts">response</text><text x="276" y="175" class="ts">AIMessage</text><text x="346" y="256" class="ts">content</text>
+<g id="node-app" class="node c-gray active" data-info="app" tabindex="0" role="button"><rect x="20" y="40" width="125" height="70" rx="8"/><text x="82" y="68" text-anchor="middle" class="th">Application</text><text x="82" y="91" text-anchor="middle" class="ts">your Python script</text></g>
+<g id="node-langchain" class="node c-purple active" data-info="langchain" tabindex="0" role="button"><rect x="200" y="40" width="135" height="70" rx="8"/><text x="267" y="68" text-anchor="middle" class="th">LangChain</text><text x="267" y="91" text-anchor="middle" class="ts">chat-model interface</text></g>
+<g id="node-runtime" class="node c-teal dim" data-info="runtime" tabindex="0" role="button"><rect x="400" y="40" width="180" height="70" rx="8"/><text id="runtime-title" x="490" y="68" text-anchor="middle" class="th">Ollama + Gemma</text><text id="runtime-sub" x="490" y="91" text-anchor="middle" class="ts">local model runtime</text></g>
+<g id="node-config" class="node c-amber dim" data-info="config" tabindex="0" role="button"><rect x="20" y="235" width="125" height="70" rx="8"/><text x="82" y="263" text-anchor="middle" class="th">Configuration</text><text id="config-sub" x="82" y="286" text-anchor="middle" class="ts">no API key</text></g>
+<g id="node-message" class="node c-purple dim" data-info="message" tabindex="0" role="button"><rect x="200" y="235" width="135" height="70" rx="8"/><text x="267" y="263" text-anchor="middle" class="th">AIMessage</text><text x="267" y="286" text-anchor="middle" class="ts">content + metadata</text></g>
+<g id="node-console" class="node c-green dim" data-info="console" tabindex="0" role="button"><rect x="400" y="235" width="180" height="70" rx="8"/><text x="490" y="263" text-anchor="middle" class="th">Console</text><text x="490" y="286" text-anchor="middle" class="ts">UTF-8 response text</text></g>
+</svg>
+<div class="panel" aria-live="polite"><span class="chip info" id="provider-chip">Provider: ollama:gemma4:e4b</span><span class="chip" id="data-chip">Data: model identifier</span><span class="chip warn">Tool calls: 0</span><span class="chip warn">Memory saved: no</span><h3 id="detail-title">Initialize the local chat model</h3><p id="detail-text">The factory receives ollama:gemma4:e4b and creates a ChatOllama object. Validation checks that Ollama and the model are available.</p><p class="decision" id="detail-decision">Decisions: AD-02, AD-03, AD-05, AD-06</p></div>
+<p class="legend"><strong>Boundary to notice:</strong> the runtime generates a message. This picture has no tool execution, agent loop, or memory restoration.</p>
+</div></main>
+<script>
+(function(){
+  const providers={
+    ollama:{title:'Ollama + Gemma',sub:'local model runtime',identifier:'ollama:gemma4:e4b',config:'no API key',init:'The factory receives ollama:gemma4:e4b and creates a ChatOllama object. Validation checks that Ollama and the model are available.',send:'LangChain sends the request to the local Ollama service.',generate:'Gemma runs on your computer and generates output tokens.'},
+    openai:{title:'OpenAI API',sub:'hosted model runtime',identifier:'openai:gpt-6.1-sol',config:'OPENAI_API_KEY',init:'The factory receives openai:gpt-6.1-sol and creates a ChatOpenAI object. The module loads the API key from the terminal or .env.',send:'LangChain sends the provider-formatted request over the network to OpenAI.',generate:'The selected OpenAI model generates output tokens on hosted infrastructure.'},
+    anthropic:{title:'Anthropic API',sub:'hosted model runtime',identifier:'anthropic:claude-sonnet-4-6',config:'ANTHROPIC_API_KEY',init:'The factory receives anthropic:claude-sonnet-4-6 and creates a ChatAnthropic object. The module loads the API key from the terminal or .env.',send:'LangChain sends the provider-formatted request over the network to Anthropic.',generate:'Claude generates output tokens on hosted infrastructure.'}
+  };
+  const steps=[
+    {label:'Initialize the chat model',data:'model identifier',nodes:['app','langchain','config'],completed:[],edges:['init','config'],completedEdges:[],decision:'AD-02, AD-03, AD-05, AD-06'},
+    {label:'Invoke with one question',data:'Why do parrots talk?',nodes:['app','langchain'],completed:['config'],edges:['invoke'],completedEdges:['init','config'],text:'The application calls model.invoke with the parrot question. This starts one direct invocation.',decision:'AD-01, AD-04'},
+    {label:'Send the provider request',data:'provider-formatted input',nodes:['langchain','runtime'],completed:['app','config'],edges:['send'],completedEdges:['init','invoke','config'],decision:'AD-03, AD-07'},
+    {label:'Generate output tokens',data:'generated response',nodes:['runtime'],completed:['app','langchain','config'],edges:['generate'],completedEdges:['init','invoke','send','config'],decision:'AD-02, AD-13'},
+    {label:'Return an AIMessage',data:'content + available metadata',nodes:['langchain','message'],completed:['app','runtime','config'],edges:['return'],completedEdges:['init','invoke','send','generate','config'],text:'LangChain normalizes the provider response as an AIMessage. Its content is visible text, and metadata can carry usage and provider details.',decision:'AD-12'},
+    {label:'Print the content and finish',data:'response.content',nodes:['message','console'],completed:['app','langchain','runtime','config'],edges:['print'],completedEdges:['init','invoke','send','generate','return','config'],text:'The application prints response.content with UTF-8 output. The process finishes without executing a tool or saving this conversation.',decision:'AD-08, AD-10, AD-11'}
+  ];
+  const info={
+    app:{title:'Application',text:'The script selects the model, invokes it, receives the result, and prints the content.',decision:'AD-01'},
+    langchain:{title:'LangChain chat-model interface',text:'The common interface initializes integrations, formats requests, and returns normalized messages.',decision:'AD-03, AD-12'},
+    runtime:{title:'Model runtime',text:'Ollama runs locally. OpenAI and Anthropic run hosted inference. The runtime generates output but does not execute Python tools.',decision:'AD-02, AD-07, AD-13'},
+    config:{title:'Configuration',text:'Ollama needs a running local service and pulled model. Hosted providers need environment-based API keys.',decision:'AD-06, AD-07, AD-14'},
+    message:{title:'AIMessage',text:'The response object can carry content, token usage, response metadata, and tool calls when tools are present.',decision:'AD-12'},
+    console:{title:'UTF-8 console output',text:'The scripts configure UTF-8 so Windows terminals can print model-generated emoji and other Unicode characters.',decision:'AD-08'}
+  };
+  let current=0;
+  let selected='ollama';
+  const names=['app','langchain','runtime','config','message','console'];
+  const edges=['init','invoke','send','generate','return','print','config'];
+  function state(id,value){const el=document.getElementById(id);el.classList.toggle('active',value==='active');el.classList.toggle('complete',value==='complete');el.classList.toggle('dim',value==='dim');}
+  function details(title,text,decision){document.getElementById('detail-title').textContent=title;document.getElementById('detail-text').textContent=text;document.getElementById('detail-decision').textContent='Decisions: '+decision;}
+  function render(){
+    const provider=providers[selected];
+    const step=steps[current];
+    document.getElementById('runtime-title').textContent=provider.title;
+    document.getElementById('runtime-sub').textContent=provider.sub;
+    document.getElementById('config-sub').textContent=provider.config;
+    document.getElementById('provider-chip').textContent='Provider: '+provider.identifier;
+    document.getElementById('data-chip').textContent='Data: '+step.data;
+    document.getElementById('step-label').textContent='Step '+(current+1)+' of 6: '+step.label;
+    names.forEach(name=>state('node-'+name,step.nodes.includes(name)?'active':step.completed.includes(name)?'complete':'dim'));
+    edges.forEach(edge=>state('edge-'+edge,step.edges.includes(edge)?'active':step.completedEdges.includes(edge)?'complete':'dim'));
+    document.querySelectorAll('.step').forEach((button,index)=>{button.classList.toggle('active',index===current);button.setAttribute('aria-pressed',index===current?'true':'false');});
+    document.querySelectorAll('.provider').forEach(button=>{const active=button.dataset.provider===selected;button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');});
+    let text=step.text;
+    if(current===0)text=provider.init;
+    if(current===2)text=provider.send;
+    if(current===3)text=provider.generate;
+    details(step.label,text,step.decision);
+    document.getElementById('previous').disabled=current===0;
+    document.getElementById('next').disabled=current===steps.length-1;
+  }
+  document.querySelectorAll('.step').forEach(button=>button.addEventListener('click',()=>{current=Number(button.dataset.step);render();}));
+  document.querySelectorAll('.provider').forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.provider;render();}));
+  document.getElementById('previous').addEventListener('click',()=>{if(current>0){current--;render();}});
+  document.getElementById('next').addEventListener('click',()=>{if(current<steps.length-1){current++;render();}});
+  document.querySelectorAll('.node').forEach(node=>{const explain=()=>{const item=info[node.dataset.info];details(item.title,item.text,item.decision);};node.addEventListener('click',explain);node.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();explain();}});});
+  render();
+})();
+</script>
+</body>
+</html>

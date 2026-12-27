@@ -397,7 +397,7 @@ Run the script again with the same command. The model tag lives in the source to
 2. **Change the forecast:** edit the tool's return string, rerun the agent, and observe how the final response changes.
 3. **Relax the prompt:** remove the mandatory tool-use sentence, then compare behavior. Restore it before continuing.
 4. **Compare models:** repeat the same question with two tool-capable Ollama tags and compare the message traces.
-5. **Enable optional tracing:** follow the LangSmith variables in the [root README](../../README.md#optional-langsmith-tracing), then inspect the model and tool steps in a trace.
+5. **Enable optional tracing:** follow the LangSmith variables in the [root README](../../README.md#optional-hosted-tracing), then inspect the model and tool steps in a trace.
 
 ### Troubleshooting
 

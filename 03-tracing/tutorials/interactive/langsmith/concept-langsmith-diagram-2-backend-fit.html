@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare LangSmith and Langfuse fit</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-warning:#FAEEDA;--text-warning:#854F0B;--flow:#185FA5;--dim:.28;--radius:8px}
+@media(prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-warning:#633806;--text-warning:#FAC775;--flow:#B5D4F4}}
+*{box-sizing:border-box}body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}header,main{max-width:720px;margin:0 auto;padding:0 20px}header{padding-top:24px}header a{color:var(--text-accent);font-size:14px;text-decoration:none}h1{font-size:22px;font-weight:500;margin:12px 0 4px}header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}main{padding-bottom:40px}button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}button:hover{background:var(--surface-1)}button.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}button:focus-visible{outline:2px solid var(--border-accent);outline-offset:2px}.controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.th{font-size:14px;font-weight:500;fill:var(--text-primary)}.ts{font-size:12px;fill:var(--text-secondary)}.node{transition:opacity .2s}.node.dim{opacity:var(--dim)}.node.active{opacity:1}.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th{fill:#444441}.c-gray>.ts{fill:#5F5E5A}.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th{fill:#3C3489}.c-purple>.ts{fill:#534AB7}@media(prefers-color-scheme:dark){.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}}.flow{fill:none;stroke:var(--flow);stroke-width:1.8;marker-end:url(#arrow);transition:opacity .2s}.flow.dim{opacity:.12}.flow.active{opacity:1;stroke-dasharray:7 5;animation:move 1s linear infinite}@keyframes move{to{stroke-dashoffset:-24}}.panel{background:var(--surface-2);border:.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:12px}.panel h2{font-size:16px;margin:0 0 5px}.panel p{font-size:14px;color:var(--text-secondary);margin:5px 0}.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;margin-right:6px}.chip.pass{background:var(--bg-success);color:var(--text-success)}.chip.info{background:var(--bg-accent);color:var(--text-accent)}.chip.warn{background:var(--bg-warning);color:var(--text-warning)}.scorecards{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bar-track{height:9px;background:var(--surface-1);border-radius:999px;overflow:hidden;margin-top:8px}.bar-fill{height:100%;background:var(--flow);width:90%;transition:width .25s}.decision{font-size:12px;color:var(--text-accent)}.note{font-size:12px;color:var(--text-muted)}@media(prefers-reduced-motion:reduce){.flow.active{animation:none}}@media(max-width:520px){header,main{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<header><a href="../../concept-langsmith.md">&larr; Back to the LangSmith tutorial</a><h1>Diagram 2: Compare backend fit</h1><p>Explore priorities and see which observability platform is a good first candidate. Tutorial section: Part 4.</p></header>
+<main><div class="widget">
+<h2 class="sr-only">Interactive LangSmith and Langfuse comparison for four use cases.</h2>
+<div class="controls" aria-label="Use case">
+<button class="scenario active" data-mode="native">LangChain-native</button><button class="scenario" data-mode="selfhost">Self-hosting</button><button class="scenario" data-mode="multi">Multi-framework</button><button class="scenario" data-mode="simple">Simple tracing</button>
+</div>
+<svg viewBox="0 0 680 340" role="img" aria-labelledby="title desc">
+<title id="title">Backend fit for the selected use case</title><desc id="desc">A team priority leads to LangSmith, Langfuse, or both as possible observability platforms.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--flow)"/></marker></defs>
+<path id="edge-smith" class="flow active" d="M310 104C260 145 220 165 200 200"/><path id="edge-fuse" class="flow dim" d="M370 104C420 145 460 165 480 200"/>
+<text x="280" y="155" class="ts">native fit</text><text x="405" y="155" class="ts">hosting fit</text>
+<g id="node-team" class="node c-gray active"><rect x="275" y="40" width="130" height="64" rx="8"/><text x="340" y="66" text-anchor="middle" class="th">Team priority</text><text x="340" y="88" text-anchor="middle" class="ts">select a use case</text></g>
+<g id="node-smith" class="node c-teal active"><rect x="100" y="200" width="200" height="76" rx="8"/><text x="200" y="230" text-anchor="middle" class="th">LangSmith</text><text x="200" y="254" text-anchor="middle" class="ts">LangChain-native platform</text></g>
+<g id="node-fuse" class="node c-purple dim"><rect x="380" y="200" width="200" height="76" rx="8"/><text x="480" y="230" text-anchor="middle" class="th">Langfuse</text><text x="480" y="254" text-anchor="middle" class="ts">Open-source hosting option</text></g>
+</svg>
+<div class="panel" aria-live="polite">
+<div class="scorecards"><span id="smith-chip" class="chip pass">LangSmith: best first fit</span><span id="fuse-chip" class="chip info">Langfuse: also fits</span></div>
+<h2 id="fit-title">LangSmith is the shortest native path</h2>
+<p id="fit-text">For a LangChain-centered application, environment-driven tracing avoids an explicit callback package and matches the existing stack.</p>
+<p id="fit-tradeoff"><strong>Tradeoff:</strong> Langfuse can also trace LangChain, so the decision should include hosting and team workflow.</p>
+<p class="decision" id="fit-decision">Decisions: AD-04, AD-08, AD-10</p>
+<label>Illustrative fit for this priority: <strong id="fit-value">90 / 100</strong></label>
+<div class="bar-track"><div id="fit-bar" class="bar-fill"></div></div>
+<p class="note">The score is illustrative, not a product benchmark. Use it to focus the discussion, then validate with a representative run.</p>
+</div>
+</div></main>
+<script>
+(function(){
+  const scenarios={
+    native:{title:'LangSmith is the shortest native path',text:'For a LangChain-centered application, environment-driven tracing avoids an explicit callback package and matches the existing stack.',tradeoff:'Langfuse can also trace LangChain, so the decision should include hosting and team workflow.',decision:'AD-04, AD-08, AD-10',recommend:'smith',score:90,smith:['Best first fit','pass'],fuse:['Also fits','info']},
+    selfhost:{title:'Langfuse is a direct open-source starting point',text:'Langfuse offers an open-source Docker self-hosting path. It is a strong first candidate when infrastructure control is a primary requirement.',tradeoff:'LangSmith also has self-hosting as an Enterprise option. Compare licensing, databases, backups, upgrades, and security capacity.',decision:'AD-09, AD-10, AD-12',recommend:'fuse',score:92,smith:['Evaluate Enterprise','warn'],fuse:['Best first fit','pass']},
+    multi:{title:'Evaluate Langfuse for framework flexibility',text:'Langfuse is attractive when LangChain is only one of several frameworks that need a shared observability platform.',tradeoff:'Confirm the features available for every framework in your stack. LangSmith may still fit a LangChain-centered platform strategy.',decision:'AD-05, AD-08, AD-10',recommend:'fuse',score:86,smith:['Check framework needs','warn'],fuse:['Best first fit','pass']},
+    simple:{title:'Both backends can trace the weather agent',text:'For a simple model-and-tool run, either platform can show execution steps. Start with the account or infrastructure your team already has.',tradeoff:'A basic trace does not prove which platform fits long-term evaluation, governance, and operational needs.',decision:'AD-01, AD-04, AD-05, AD-10',recommend:'both',score:90,smith:['Good fit','pass'],fuse:['Good fit','pass']}
+  };
+  function activate(id,active){document.getElementById(id).classList.toggle('active',active);document.getElementById(id).classList.toggle('dim',!active);}
+  function select(mode){
+    const s=scenarios[mode];
+    document.querySelectorAll('.scenario').forEach(button=>{const active=button.dataset.mode===mode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');});
+    activate('node-smith',s.recommend==='smith'||s.recommend==='both');activate('node-fuse',s.recommend==='fuse'||s.recommend==='both');activate('edge-smith',s.recommend==='smith'||s.recommend==='both');activate('edge-fuse',s.recommend==='fuse'||s.recommend==='both');
+    document.getElementById('fit-title').textContent=s.title;document.getElementById('fit-text').textContent=s.text;document.getElementById('fit-tradeoff').innerHTML='<strong>Tradeoff:</strong> '+s.tradeoff;document.getElementById('fit-decision').textContent='Decisions: '+s.decision;
+    const smith=document.getElementById('smith-chip');smith.textContent='LangSmith: '+s.smith[0];smith.className='chip '+s.smith[1];const fuse=document.getElementById('fuse-chip');fuse.textContent='Langfuse: '+s.fuse[0];fuse.className='chip '+s.fuse[1];
+    document.getElementById('fit-value').textContent=s.score+' / 100';document.getElementById('fit-bar').style.width=s.score+'%';
+  }
+  document.querySelectorAll('.scenario').forEach(button=>button.addEventListener('click',()=>select(button.dataset.mode)));
+})();
+</script>
+</body>
+</html>

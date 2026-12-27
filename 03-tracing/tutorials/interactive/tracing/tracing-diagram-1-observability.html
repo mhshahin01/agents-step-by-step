@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent tracing paths</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--text-muted:#8A8880;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--bg-success:#EAF3DE;--text-success:#3B6D11;--bg-warning:#FAEEDA;--text-warning:#854F0B;--flow:#185FA5;--node-dim:.25;--radius:8px}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--text-muted:#9C9A92;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--bg-success:#27500A;--text-success:#C0DD97;--bg-warning:#633806;--text-warning:#FAC775;--flow:#B5D4F4;--node-dim:.22}}
+*{box-sizing:border-box}body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}header,main{max-width:720px;margin:0 auto;padding:0 20px}header{padding-top:24px}header a{color:var(--text-accent);font-size:14px;text-decoration:none}h1{font-size:22px;font-weight:500;margin:12px 0 4px}header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}main{padding-bottom:40px}button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}button:hover{background:var(--surface-1)}button.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}button:focus-visible,input:focus-visible{outline:2px solid var(--border-accent);outline-offset:2px}.controls{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.th{font-size:14px;font-weight:500;fill:var(--text-primary)}.ts{font-size:12px;fill:var(--text-secondary)}.node{transition:opacity .2s}.node.dim{opacity:var(--node-dim)}.node.active{opacity:1}.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th{fill:#444441}.c-gray>.ts{fill:#5F5E5A}.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th{fill:#3C3489}.c-purple>.ts{fill:#534AB7}.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th{fill:#27500A}.c-green>.ts{fill:#3B6D11}.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th{fill:#633806}.c-amber>.ts{fill:#854F0B}@media (prefers-color-scheme:dark){.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th{fill:#C0DD97}.c-green>.ts{fill:#97C459}.c-amber>rect{fill:#633806;stroke:#EF9F27}.c-amber>.th{fill:#FAC775}.c-amber>.ts{fill:#EF9F27}}.flow{fill:none;stroke:var(--flow);stroke-width:1.8;marker-end:url(#arrow);transition:opacity .2s}.flow.dim{opacity:.12}.flow.active{opacity:1;stroke-dasharray:7 5;animation:move 1s linear infinite}@keyframes move{to{stroke-dashoffset:-24}}.panel{background:var(--surface-2);border:.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:14px}.panel h2{font-size:16px;margin:0 0 5px}.panel p{font-size:14px;color:var(--text-secondary);margin:5px 0}.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px}.chip.pass{background:var(--bg-success);color:var(--text-success)}.chip.warn{background:var(--bg-warning);color:var(--text-warning)}.latency{margin-top:16px}.latency label{font-size:13px;color:var(--text-secondary)}.latency input{width:100%;accent-color:var(--flow)}.bar-track{height:8px;background:var(--surface-1);border-radius:999px;overflow:hidden;margin-top:7px}.bar-fill{height:100%;width:27%;background:var(--flow);transition:width .2s}.note{font-size:12px;color:var(--text-muted)}@media(prefers-reduced-motion:reduce){.flow.active{animation:none}}@media(max-width:520px){header,main{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<header>
+<a href="../../concept-tracing.md">&larr; Back to the tracing tutorial</a>
+<h1>Diagram 1: Agent tracing paths</h1>
+<p>Compare local-only execution with optional LangSmith and Langfuse tracing. Tutorial sections: Parts 1 to 4.</p>
+</header>
+<main>
+<div class="widget">
+<h2 class="sr-only">Interactive comparison of local execution, LangSmith tracing, and Langfuse tracing.</h2>
+<div class="controls" aria-label="Tracing scenario">
+<button type="button" class="scenario active" data-mode="local" aria-pressed="true">Local only</button>
+<button type="button" class="scenario" data-mode="langsmith" aria-pressed="false">LangSmith</button>
+<button type="button" class="scenario" data-mode="langfuse" aria-pressed="false">Langfuse</button>
+</div>
+<svg viewBox="0 0 680 350" role="img" aria-labelledby="trace-title trace-desc">
+<title id="trace-title">Agent execution and optional observability backend</title>
+<desc id="trace-desc">The agent calls the model and weather tool. A hosted backend receives data only in a hosted tracing scenario.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--flow)"/></marker></defs>
+<path class="flow active core" d="M120 102 H170"/>
+<path class="flow active core" d="M300 102 H350"/>
+<path class="flow active core" d="M480 102 H520"/>
+<path id="backend-flow" class="flow dim" d="M415 134 V220"/>
+<path id="console-flow" class="flow active" d="M235 134 V220"/>
+<text x="130" y="88" class="ts">question</text><text x="314" y="88" class="ts">invoke</text><text x="486" y="88" class="ts">call</text>
+<text x="424" y="182" class="ts">optional trace</text><text x="244" y="182" class="ts">result</text>
+<g id="node-question" class="node c-gray active"><rect x="20" y="70" width="100" height="64" rx="8"/><text x="70" y="96" text-anchor="middle" class="th">User</text><text x="70" y="118" text-anchor="middle" class="ts">weather question</text></g>
+<g id="node-agent" class="node c-purple active"><rect x="170" y="70" width="130" height="64" rx="8"/><text x="235" y="96" text-anchor="middle" class="th">Agent</text><text x="235" y="118" text-anchor="middle" class="ts">same loop</text></g>
+<g id="node-model" class="node c-purple active"><rect x="350" y="70" width="130" height="64" rx="8"/><text x="415" y="96" text-anchor="middle" class="th">Model</text><text x="415" y="118" text-anchor="middle" class="ts">local Gemma</text></g>
+<g id="node-tool" class="node c-green active"><rect x="520" y="70" width="130" height="64" rx="8"/><text x="585" y="96" text-anchor="middle" class="th">Weather tool</text><text x="585" y="118" text-anchor="middle" class="ts">Python</text></g>
+<g id="node-console" class="node c-green active"><rect x="170" y="220" width="130" height="64" rx="8"/><text x="235" y="246" text-anchor="middle" class="th">Console</text><text x="235" y="268" text-anchor="middle" class="ts">final response</text></g>
+<g id="node-backend" class="node c-amber dim"><rect x="350" y="220" width="130" height="64" rx="8"/><text id="backend-title" x="415" y="246" text-anchor="middle" class="th">No hosted trace</text><text id="backend-subtitle" x="415" y="268" text-anchor="middle" class="ts">local only</text></g>
+</svg>
+<div class="panel" aria-live="polite">
+<span id="status-chip" class="chip pass">Local execution</span>
+<h2 id="scenario-title">Agent runs without tracing credentials</h2>
+<p id="scenario-text">The model and weather tool run locally. The console shows the final response, and no execution data is sent to a hosted tracing backend.</p>
+<p id="scenario-credentials"><strong>Credentials:</strong> none</p>
+<div class="latency">
+<label for="latency">Illustrative model latency: <strong id="latency-value">800 ms</strong></label>
+<input id="latency" type="range" min="100" max="3000" step="100" value="800" aria-label="Illustrative model latency in milliseconds">
+<div class="bar-track"><div id="latency-bar" class="bar-fill"></div></div>
+<p class="note">This slider is illustrative, not a measurement. Hosted traces provide actual timing for each run.</p>
+</div>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  const scenarios={
+    local:{title:'Agent runs without tracing credentials',text:'The model and weather tool run locally. The console shows the final response, and no execution data is sent to a hosted tracing backend.',credentials:'none',backend:'No hosted trace',subtitle:'local only',chip:'Local execution',kind:'pass'},
+    langsmith:{title:'LangChain sends an automatic trace',text:'LANGSMITH_TRACING=true enables the built-in integration. The agent behavior stays the same while LangSmith receives execution data for inspection.',credentials:'LANGSMITH_API_KEY',backend:'LangSmith',subtitle:'environment driven',chip:'Hosted tracing enabled',kind:'warn'},
+    langfuse:{title:'A callback sends the Langfuse trace',text:'LANGFUSE_TRACING=true adds CallbackHandler to the invocation. Langfuse receives execution data, and the short script flushes pending events before exiting.',credentials:'public key, secret key, and host',backend:'Langfuse',subtitle:'callback driven',chip:'Hosted tracing enabled',kind:'warn'}
+  };
+  function activate(id,active){document.getElementById(id).classList.toggle('active',active);document.getElementById(id).classList.toggle('dim',!active);}
+  function select(mode){
+    const s=scenarios[mode];
+    document.querySelectorAll('.scenario').forEach(button=>{const active=button.dataset.mode===mode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');});
+    activate('node-backend',mode!=='local');activate('backend-flow',mode!=='local');
+    document.getElementById('scenario-title').textContent=s.title;
+    document.getElementById('scenario-text').textContent=s.text;
+    document.getElementById('scenario-credentials').innerHTML='<strong>Credentials:</strong> '+s.credentials;
+    document.getElementById('backend-title').textContent=s.backend;
+    document.getElementById('backend-subtitle').textContent=s.subtitle;
+    const chip=document.getElementById('status-chip');chip.textContent=s.chip;chip.className='chip '+s.kind;
+  }
+  document.querySelectorAll('.scenario').forEach(button=>button.addEventListener('click',()=>select(button.dataset.mode)));
+  const slider=document.getElementById('latency');
+  slider.addEventListener('input',()=>{document.getElementById('latency-value').textContent=slider.value+' ms';document.getElementById('latency-bar').style.width=(slider.value/30)+'%';});
+})();
+</script>
+</body>
+</html>

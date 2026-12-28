@@ -172,15 +172,14 @@ LangSmith tracing: disabled
 LangSmith project: agents-step-by-step
 ```
 
-The local execution and weather-tool call were verified. A hosted LangSmith trace requires your valid API key and was not submitted from this environment.
+The local execution and weather-tool call were verified. A hosted LangSmith trace requires your valid API key. [Part 5](#read-a-real-langsmith-run) includes a real hosted run supplied for this lesson.
 
 ### Inspect a hosted run
 
 1. Set `LANGSMITH_TRACING=true` and your real key in `.env`.
 2. Run the module and confirm that the console says `enabled`.
-3. Open the `agents-step-by-step` LangSmith project.
-4. Find the latest run and inspect its nested steps.
-5. Compare the model request, tool arguments, tool output, final response, and latency.
+3. Open the `agents-step-by-step` LangSmith project and find the latest run.
+4. Follow the [screenshot walkthrough](#read-a-real-langsmith-run) to inspect the model requests, tool arguments, tool output, final response, token counts, and latency.
 
 ## Part 3: Decision log
 
@@ -196,7 +195,7 @@ The local execution and weather-tool call were verified. A hosted LangSmith trac
 | AD-08 | Prefer native fit for LangChain | Recommend LangSmith for LangChain-centered teams by default. | Its native integration is the most direct path in this stack. | This is a fit recommendation, not a claim that Langfuse cannot trace LangChain. |
 | AD-09 | Prefer open self-hosting fit | Recommend evaluating Langfuse first for open-source Docker self-hosting. | LangSmith self-hosting is an Enterprise option with its own platform requirements. | Hosting choice affects licensing, operations, and upgrades. |
 | AD-10 | Evaluate operations together | Compare cloud, self-hosting, evaluation, and team workflows. | Looking only at the callback API ignores the main long-term costs. | Platform selection needs operational review. |
-| AD-11 | Honest verification boundary | Verify local tool behavior separately from hosted trace delivery. | No hosted credentials were supplied in this environment. | Learners must confirm their own hosted run after adding a key. |
+| AD-11 | Honest verification boundary | Verify local tool behavior separately from hosted trace delivery. | Local execution and hosted delivery need different evidence. | The guide distinguishes the verified local run from the supplied hosted capture, and learners confirm delivery in their own accounts. |
 | AD-12 | Data governance before enabling | Treat prompts, responses, and tool data as trace content. | Tracing can export sensitive application data. | Hosted tracing requires an explicit data-handling decision. |
 
 ### Decisions needing project sign-off
@@ -280,6 +279,56 @@ sequenceDiagram
 The application triggers the run. LangChain emits events at invocation startup and during later steps. LangSmith receives them and does not control the agent. This sequence shows conceptual capture points, not a guaranteed span count or synchronous network-delivery timing.
 
 > **Interactive version:** [Diagram 1: Follow a LangSmith trace](interactive/langsmith/concept-langsmith-diagram-1-trace-flow.html). Use the enabled and disabled modes, then watch the event history remain at the inspection step.
+
+### Read a real LangSmith run
+
+These screenshots capture a successful run of [`1-langsmith_tracing.py`](../code/1-langsmith_tracing.py) in the `agents-step-by-step` project. LangSmith organizes the captured events as nested runs. Indentation shows parent-child relationships, and the top-to-bottom order shows the execution path.
+
+The overview shows three useful areas: the trace list on the left, the run tree in the middle, and the selected run's details on the right. Select the image to open it at full size.
+
+[![LangSmith overview with the trace list, nested run tree, and root run details](images/langsmith/langsmith-trace-overview.png)](images/langsmith/langsmith-trace-overview.png)
+
+#### 1. Read the run tree
+
+![LangSmith run tree showing the root LangGraph run, two model calls, and the weather tool](images/langsmith/langsmith-run-tree.png)
+
+| Visible row | What it represents | Evidence in this run |
+| --- | --- | --- |
+| `LangGraph`, `7.20s` | The root run created for `agent.invoke` | The green indicator marks success, and `7.20s` is the end-to-end latency |
+| First `model`, `1.17s` | The agent's first model node | The agent asks the model whether it should respond directly or request a tool |
+| First `ChatOllama`, `gemma4:e4b`, `259` | The underlying local model call | The model selected `get_weather`; the badge reports 259 tokens for this model run |
+| `tools`, `0.00s` | The agent's tool-execution node | This parent groups the selected tool operation |
+| `get_weather`, `0.00s` | The deterministic Python function | It received `city="San Francisco"` and returned the sunny-weather text |
+| Second `model`, `0.49s` | The agent's second model node | The agent sends the tool result back to the model |
+| Second `ChatOllama`, `gemma4:e4b`, `194` | The underlying local model call | The model produced the final response; the badge reports 194 tokens |
+
+The root latency covers the entire invocation, including agent orchestration as well as model and tool execution. The rounded child durations therefore need not add up to the root duration. A displayed `0.00s` is rounded to two decimal places, so the fast tool can still take a small amount of time.
+
+The `259` and `194` token badges are usage values reported by the model integration. Select a `ChatOllama` row to inspect its messages and any available token breakdown.
+
+#### 2. Read the root input and output
+
+![LangSmith root run details showing the original input and the complete output message history](images/langsmith/langsmith-run-details.png)
+
+| Detail | How to read it |
+| --- | --- |
+| **Input: User** | This is the original question passed to `agent.invoke`. |
+| **Output: User** | The output contains the complete final message state, so the original user message appears again. This is the same turn being preserved. |
+| **Output: AI with `get_weather`** | The first model response contains a structured tool request with `city` set to `San Francisco`. The agent executes this request before producing the final answer. |
+| **Output: `get_weather`** | This tool message contains `It's always sunny in San Francisco!`. Its tool-call ID connects the result to the request. |
+| **Output: final AI** | The second model response gives the final natural-language answer using the tool result. |
+| **Feedback** | This area holds human or evaluation feedback. No feedback has been added in the capture. |
+| **Attributes** | Expand this area for metadata associated with the selected run. |
+
+The message sequence is the key debugging evidence. It proves which tool the model requested, which arguments it supplied, what the tool returned, and what the model did with that result.
+
+#### 3. Repeat the inspection on your run
+
+1. Select the root `LangGraph` row and compare its **Input** and **Output** with the screenshots.
+2. Select the first `ChatOllama` row. Inspect the prompt, available tool definitions, and structured tool request.
+3. Select `get_weather`. Confirm the input arguments and returned text.
+4. Select the second `ChatOllama` row. Confirm that its input includes the tool result and its output is the final answer.
+5. Compare root latency, model latency, and token usage across runs. Use several runs before drawing performance conclusions.
 
 | Stage | Data in hand | Where it can be inspected |
 | --- | --- | --- |

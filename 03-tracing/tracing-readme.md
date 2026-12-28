@@ -19,7 +19,7 @@ Learn how to observe an agent's model calls, tool calls, results, and latency wi
 
 ## Deep-dive tutorial
 
-Use the [LangSmith concept guide](tutorials/concept-langsmith.md) to learn what LangSmith is, why tracing matters, how to configure it, and how its tradeoffs compare with Langfuse. Its two interactive diagrams cover trace execution and backend fit by use case.
+Use the [LangSmith concept guide](tutorials/concept-langsmith.md) to learn what LangSmith is, why tracing matters, how to configure it, and how its tradeoffs compare with Langfuse. Its [real-run screenshot walkthrough](tutorials/concept-langsmith.md#read-a-real-langsmith-run) explains the model and tool logs, message history, token counts, and latency. Two interactive diagrams cover trace execution and backend fit by use case.
 
 ## What you should be able to explain
 

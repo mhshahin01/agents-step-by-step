@@ -29,7 +29,7 @@ This README is the canonical roadmap and session checkpoint for the series. Less
 ### Current checkpoint
 
 - **Completed:** `00-quick-intro`, modules `1-` through `3-`, `01-simple-agent`, modules `1-` through `10-`, `02-agent-loop`, modules `1-` through `2-`, and `03-tracing`, modules `1-` through `2-`.
-- **Session status:** the local `00-quick-intro` example and both local `03-tracing` examples are verified. Hosted model calls and hosted traces await optional provider credentials.
+- **Session status:** the local `00-quick-intro` example and both local `03-tracing` examples are verified. A supplied hosted LangSmith run is documented with screenshots. Hosted model calls and hosted Langfuse traces await optional provider credentials.
 - **Next coding task:** create `04-langgraph-workflow` and its first module, `code/1-state_graph.py`.
 - **Current model:** `gemma4:e4b` through Ollama.
 - **Current direct dependencies:** `langchain`, `langchain-anthropic`, `langchain-ollama`, `langchain-openai`, `langgraph`, `langfuse`, `pydantic`, and `python-dotenv`.
@@ -80,7 +80,7 @@ Start with the [agent-loop folder guide](02-agent-loop/agent-loop-readme.md). Th
 | [`1-langsmith_tracing.py`](03-tracing/code/1-langsmith_tracing.py) | Optional automatic LangSmith tracing through environment variables | `uv run python 03-tracing/code/1-langsmith_tracing.py` |
 | [`2-langfuse_tracing.py`](03-tracing/code/2-langfuse_tracing.py) | Optional Langfuse callbacks with explicit activation and event flushing | `uv run python 03-tracing/code/2-langfuse_tracing.py` |
 
-Start with the [tracing folder guide](03-tracing/tracing-readme.md). Setup, comparisons, troubleshooting, and the interactive observability diagram are in the [tracing tutorial](03-tracing/tutorials/concept-tracing.md). The [LangSmith deep dive](03-tracing/tutorials/concept-langsmith.md) adds trace concepts, `.env` configuration, and Langfuse tradeoffs by use case. Both modules were verified locally without credentials. Hosted traces require optional account setup.
+Start with the [tracing folder guide](03-tracing/tracing-readme.md). Setup, comparisons, troubleshooting, and the interactive observability diagram are in the [tracing tutorial](03-tracing/tutorials/concept-tracing.md). The [LangSmith deep dive](03-tracing/tutorials/concept-langsmith.md#read-a-real-langsmith-run) adds a real-run screenshot walkthrough alongside trace concepts, `.env` configuration, and Langfuse tradeoffs. Both modules were verified locally without credentials. Your own hosted traces require optional account setup.
 
 ### Next folders
 
@@ -281,7 +281,9 @@ agents-step-by-step/
 │   │   └── 2-langfuse_tracing.py
 │   └── tutorials/
 │       ├── concept-tracing.md
-│       ├── concept-langsmith.md     # LangSmith concepts and backend tradeoffs
+│       ├── concept-langsmith.md     # LangSmith concepts and real-run walkthrough
+│       ├── images/
+│       │   └── langsmith/           # Trace overview, run tree, and message details
 │       └── interactive/
 │           ├── tracing/             # Observability path comparison
 │           └── langsmith/           # Trace flow and backend-fit diagrams

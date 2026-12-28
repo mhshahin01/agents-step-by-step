@@ -194,6 +194,8 @@ uv run code/1-langsmith_tracing.py
 
 Open the selected LangSmith project and inspect the run tree. Look for the agent, model invocation, weather tool, tool result, and final response. Compare their inputs, outputs, and latency.
 
+For a real captured run, follow [Read a real LangSmith run](concept-langsmith.md#read-a-real-langsmith-run). The screenshot walkthrough explains every visible model and tool row, the token counts, the timings, and the complete message history.
+
 Disable tracing in that terminal when finished:
 
 ```powershell
@@ -204,7 +206,7 @@ $env:LANGSMITH_TRACING = "false"
 export LANGSMITH_TRACING="false"
 ```
 
-Hosted LangSmith traces have not been verified in this environment because credentials were not supplied. The credential-free local path and tool call were verified.
+The credential-free local path and tool call were verified. The [LangSmith screenshot walkthrough](concept-langsmith.md#read-a-real-langsmith-run) documents a hosted run supplied for this lesson.
 
 ## Part 3: Langfuse tracing
 
@@ -349,7 +351,7 @@ Choose LangSmith when you want LangChain's native environment-driven workflow. C
 | AD-07 | Separate Langfuse switch | Require `LANGFUSE_TRACING=true` in addition to credentials. | Keys alone should not trigger data transfer. | Learners must set three to four variables for hosted tracing. |
 | AD-08 | Flush pending Langfuse events | Call `get_client().flush()` after enabled runs. | Short scripts can exit before background events are sent. | The flush is intentionally omitted when tracing is off. |
 | AD-09 | Separate backend modules | Give LangSmith and Langfuse one file each. | One integration per file keeps each example minimal. | The small weather scenario is repeated. |
-| AD-10 | Honest verification boundary | Verify local behavior and document hosted setup separately. | Credentials and hosted traces were not available in this environment. | Hosted trace inspection remains a learner exercise with an account. |
+| AD-10 | Honest verification boundary | Verify local behavior and document hosted setup separately. | Local execution and hosted delivery need different evidence. | A supplied LangSmith capture supports the walkthrough, and learners verify delivery in their own accounts. |
 | AD-11 | Dotenv configuration | Load `.env` in both modules and provide a tracked `.env-sample`. | Learners need a repeatable configuration file without committing credentials. | Safe placeholders are shared, while each learner's `.env` stays local. |
 
 ### Decisions needing learner sign-off

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LangGraph agent loop</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--flow:#185FA5;--radius:8px}
+@media(prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--flow:#B5D4F4}}
+*{box-sizing:border-box}body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}header,main{max-width:720px;margin:0 auto;padding:0 20px}header{padding-top:24px}header a{color:var(--text-accent);font-size:14px;text-decoration:none}h1{font-size:22px;font-weight:500;margin:12px 0 4px}header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}main{padding-bottom:40px}.controls{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}button:hover{background:var(--surface-1)}button.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}button:focus-visible{outline:2px solid var(--border-accent);outline-offset:2px}button:disabled{opacity:.4;cursor:default}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.legend{font-size:13px;color:var(--text-secondary)}.node,.flow{transition:opacity .2s}.node{cursor:pointer}.node.dim,.flow.dim{opacity:.2}.node.active,.flow.active{opacity:1}.node:focus-visible{outline:2px solid var(--border-accent);outline-offset:3px}.node:hover>rect{stroke-width:2}.th{font-size:14px;font-weight:500;fill:var(--text-primary)}.ts{font-size:12px;fill:var(--text-secondary)}.flow{fill:none;stroke:var(--flow);stroke-width:1.8;marker-end:url(#arrow)}.flow.active{stroke-dasharray:7 5;animation:move 1s linear infinite}.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th{fill:#444441}.c-gray>.ts{fill:#5F5E5A}.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th{fill:#3C3489}.c-purple>.ts{fill:#534AB7}.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th{fill:#27500A}.c-green>.ts{fill:#3B6D11}.c-amber>rect{fill:#FAEEDA;stroke:#854F0B}.c-amber>.th{fill:#633806}.c-amber>.ts{fill:#854F0B}@media(prefers-color-scheme:dark){.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th{fill:#C0DD97}.c-green>.ts{fill:#97C459}.c-amber>rect{fill:#633806;stroke:#EF9F27}.c-amber>.th{fill:#FAC775}.c-amber>.ts{fill:#FAC775}}.panel{background:var(--surface-2);border:.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:12px}.panel h3{font-size:15px;margin:0 0 5px}.panel p{font-size:14px;color:var(--text-secondary);margin:4px 0}.decision{font-size:12px;color:var(--text-accent)}@keyframes move{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow.active{animation:none}}
+</style>
+</head>
+<body>
+<header><a href="../../concept-langgraph-workflow.md">&larr; Back to the LangGraph tutorial</a><h1>Diagram 1: LangGraph agent loop</h1><p>Step through the model decision, tool execution, returning edge, and final answer. Tutorial section: Part 3.</p></header>
+<main>
+<h2 class="sr-only">Interactive LangGraph agent loop showing how the assistant, conditional route, weather tool, and final answer connect.</h2>
+<div class="controls" aria-label="Agent loop steps"><button class="step active" data-step="0" aria-pressed="true">1</button><button class="step" data-step="1" aria-pressed="false">2</button><button class="step" data-step="2" aria-pressed="false">3</button><button class="step" data-step="3" aria-pressed="false">4</button><button id="previous">&larr; Previous</button><button id="next">Next &rarr;</button></div>
+<p class="legend" id="counter">1 / 4</p>
+<svg viewBox="0 0 680 350" role="img" aria-labelledby="title desc">
+<title id="title">Explicit LangGraph agent loop</title><desc id="desc">The user question reaches the assistant. A conditional route selects the weather tool or final answer. Tool results return to the assistant.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--flow)"/></marker></defs>
+<path id="edge-question" class="flow active" d="M140 72H220"/><path id="edge-decision" class="flow active" d="M350 72H430"/><path id="edge-tools" class="flow dim" d="M495 104V155H285V220"/><path id="edge-return" class="flow dim" d="M220 252H175V104H220"/><path id="edge-final" class="flow dim" d="M530 104V155H590V220"/>
+<text x="153" y="58" class="ts">question</text><text x="365" y="58" class="ts">response</text><text x="500" y="145" class="ts">tool request</text><text x="117" y="178" class="ts">tool result</text><text x="602" y="190" class="ts">no tool</text>
+<g id="question" class="node c-gray active" data-info="question" tabindex="0" role="button"><rect x="20" y="40" width="120" height="64" rx="8"/><text x="80" y="66" text-anchor="middle" class="th">User question</text><text x="80" y="88" text-anchor="middle" class="ts">HumanMessage</text></g>
+<g id="assistant" class="node c-purple active" data-info="assistant" tabindex="0" role="button"><rect x="220" y="40" width="130" height="64" rx="8"/><text x="285" y="66" text-anchor="middle" class="th">Assistant</text><text x="285" y="88" text-anchor="middle" class="ts">model node</text></g>
+<g id="decision" class="node c-amber active" data-info="decision" tabindex="0" role="button"><rect x="430" y="40" width="130" height="64" rx="8"/><text x="495" y="66" text-anchor="middle" class="th">Tool request?</text><text x="495" y="88" text-anchor="middle" class="ts">tools_condition</text></g>
+<g id="tools" class="node c-green dim" data-info="tools" tabindex="0" role="button"><rect x="220" y="220" width="130" height="64" rx="8"/><text x="285" y="246" text-anchor="middle" class="th">get_weather</text><text x="285" y="268" text-anchor="middle" class="ts">ToolNode</text></g>
+<g id="final" class="node c-purple dim" data-info="final" tabindex="0" role="button"><rect x="520" y="220" width="140" height="64" rx="8"/><text x="590" y="246" text-anchor="middle" class="th">Final answer</text><text x="590" y="268" text-anchor="middle" class="ts">END</text></g>
+</svg>
+<p class="legend">Select any box for its responsibility. Use the numbered buttons or arrow keys on the controls to change steps.</p>
+<div class="panel" aria-live="polite"><h3 id="detail-title">Model decides</h3><p id="detail-text">The assistant receives the user question and chooses get_weather.</p><p class="decision" id="detail-decision">Decisions: AD-05</p></div>
+</main>
+<script>
+(function(){
+  const steps=[
+    ["Model decides","The assistant receives the user question and chooses get_weather.",["question","assistant","decision"],"AD-05",["edge-question","edge-decision"]],
+    ["Tool executes","The tools edge routes the request to get_weather with San Francisco.",["assistant","decision","tools"],"AD-06",["edge-decision","edge-tools"]],
+    ["Result returns","The tool message returns to the assistant through the explicit returning edge.",["tools","assistant"],"AD-07",["edge-return"]],
+    ["Model answers","With no further tool request, tools_condition routes execution to END.",["assistant","decision","final"],"AD-06, AD-07",["edge-decision","edge-final"]]
+  ];
+  const info={
+    question:["User question","The HumanMessage supplies the weather request to the graph.","AD-05"],
+    assistant:["Assistant node","The tool-bound model returns an AIMessage containing a tool request or final response.","AD-05"],
+    decision:["Conditional route","tools_condition selects tools for a tool request and END otherwise.","AD-06"],
+    tools:["Weather tool","ToolNode executes get_weather and returns a ToolMessage with the matching tool-call ID.","AD-06"],
+    final:["Final answer","The assistant uses the returned tool result, then the conditional route selects END.","AD-07"]
+  };
+  const names=Object.keys(info);
+  const edges=["edge-question","edge-decision","edge-tools","edge-return","edge-final"];
+  let current=0;
+  function show(title,text,decision){document.getElementById('detail-title').textContent=title;document.getElementById('detail-text').textContent=text;document.getElementById('detail-decision').textContent='Decisions: '+decision;}
+  function render(){
+    const [label,text,active,decision,activeEdges]=steps[current];
+    names.forEach(name=>{const element=document.getElementById(name);element.classList.toggle('active',active.includes(name));element.classList.toggle('dim',!active.includes(name));});
+    edges.forEach(id=>{const element=document.getElementById(id);element.classList.toggle('active',activeEdges.includes(id));element.classList.toggle('dim',!activeEdges.includes(id));});
+    document.querySelectorAll('.step').forEach((button,index)=>{button.classList.toggle('active',index===current);button.setAttribute('aria-pressed',index===current?'true':'false');});
+    document.getElementById('counter').textContent=(current+1)+' / 4';
+    show(label,text,decision);
+    document.getElementById('previous').disabled=current===0;
+    document.getElementById('next').disabled=current===steps.length-1;
+  }
+  document.querySelectorAll('.step').forEach(button=>button.addEventListener('click',()=>{current=Number(button.dataset.step);render();}));
+  document.getElementById('previous').addEventListener('click',()=>{if(current>0){current--;render();}});
+  document.getElementById('next').addEventListener('click',()=>{if(current<steps.length-1){current++;render();}});
+  document.querySelectorAll('.node').forEach(node=>{const explain=()=>{const item=info[node.id];show(item[0],item[1],item[2]);};node.addEventListener('click',explain);node.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();explain();}});});
+  render();
+})();
+</script>
+</body>
+</html>

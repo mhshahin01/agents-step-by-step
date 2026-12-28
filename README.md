@@ -28,9 +28,9 @@ This README is the canonical roadmap and session checkpoint for the series. Less
 
 ### Current checkpoint
 
-- **Completed:** `00-quick-intro`, modules `1-` through `3-`, `01-simple-agent`, modules `1-` through `10-`, `02-agent-loop`, modules `1-` through `2-`, and `03-tracing`, modules `1-` through `2-`.
-- **Session status:** the local `00-quick-intro` example and both local `03-tracing` examples are verified. A supplied hosted LangSmith run is documented with screenshots. Hosted model calls and hosted Langfuse traces await optional provider credentials.
-- **Next coding task:** create `04-langgraph-workflow` and its first module, `code/1-state_graph.py`.
+- **Completed:** `00-quick-intro`, modules `1-` through `3-`, `01-simple-agent`, modules `1-` through `10-`, `02-agent-loop`, modules `1-` through `2-`, `03-tracing`, modules `1-` through `2-`, and `04-langgraph-workflow`, modules `1-` through `3-`.
+- **Session status:** the local `00-quick-intro` example, both local `03-tracing` examples, and all three local `04-langgraph-workflow` examples are verified. The LangGraph checks cover state updates, a real weather-tool loop, same-thread recall, and separate-thread state. A supplied hosted LangSmith run is documented with screenshots. Hosted model calls and hosted Langfuse traces await optional provider credentials.
+- **Next coding task:** create `05-human-approval` and its first module, `code/1-tool_approval.py`.
 - **Current model:** `gemma4:e4b` through Ollama.
 - **Current direct dependencies:** `langchain`, `langchain-anthropic`, `langchain-ollama`, `langchain-openai`, `langgraph`, `langfuse`, `pydantic`, and `python-dotenv`.
 - **Status convention:** modules appear here as completed only after their code, tutorial, links, and real local-model verification pass.
@@ -82,18 +82,19 @@ Start with the [agent-loop folder guide](02-agent-loop/agent-loop-readme.md). Th
 
 Start with the [tracing folder guide](03-tracing/tracing-readme.md). Setup, comparisons, troubleshooting, and the interactive observability diagram are in the [tracing tutorial](03-tracing/tutorials/concept-tracing.md). The [LangSmith deep dive](03-tracing/tutorials/concept-langsmith.md#read-a-real-langsmith-run) adds a real-run screenshot walkthrough alongside trace concepts, `.env` configuration, and Langfuse tradeoffs. Both modules were verified locally without credentials. Your own hosted traces require optional account setup.
 
+### Completed: `04-langgraph-workflow`
+
+| Module | New capability | Run from the repository root |
+| --- | --- | --- |
+| [`1-state_graph.py`](04-langgraph-workflow/code/1-state_graph.py) | Build a deterministic graph with typed state, nodes, fixed edges, and streamed state updates | `uv run python 04-langgraph-workflow/code/1-state_graph.py` |
+| [`2-agent_workflow.py`](04-langgraph-workflow/code/2-agent_workflow.py) | Expose the assistant, conditional routing, tool execution, and returning model call | `uv run python 04-langgraph-workflow/code/2-agent_workflow.py` |
+| [`3-memory_workflow.py`](04-langgraph-workflow/code/3-memory_workflow.py) | Restore checkpointed messages by thread ID and isolate separate conversations | `uv run python 04-langgraph-workflow/code/3-memory_workflow.py` |
+
+Start with the [LangGraph workflow folder guide](04-langgraph-workflow/langgraph-workflow-readme.md). The [LangGraph workflow tutorial](04-langgraph-workflow/tutorials/concept-langgraph-workflow.md) explains state updates, explicit agent orchestration, checkpoint memory, experiments, and troubleshooting. Its two interactive diagrams cover the agent loop and thread-scoped memory. All three modules were verified locally, including real Gemma tool calls and same-thread memory restoration.
+
 ### Next folders
 
-#### `04-langgraph-workflow` (next)
-
-**Goal:** make orchestration explicit after using `create_agent`.
-
-1. `1-state_graph.py`: introduce `StateGraph`, state, nodes, and edges with a small weather workflow.
-2. `2-memory_workflow.py`: connect explicit workflow state with the checkpoint-memory concepts from `01-simple-agent/code/10-langchain_memory.py`.
-
-**Verification:** run the graph and inspect state transitions, final state, and any tool calls.
-
-#### `05-human-approval`
+#### `05-human-approval` (next)
 
 **Goal:** pause selected tool execution for learner confirmation.
 
@@ -287,6 +288,16 @@ agents-step-by-step/
 │       └── interactive/
 │           ├── tracing/             # Observability path comparison
 │           └── langsmith/           # Trace flow and backend-fit diagrams
+├── 04-langgraph-workflow/
+│   ├── langgraph-workflow-readme.md # Folder purpose and module map
+│   ├── code/
+│   │   ├── 1-state_graph.py         # Deterministic state and fixed edges
+│   │   ├── 2-agent_workflow.py      # Explicit assistant and tool loop
+│   │   └── 3-memory_workflow.py     # Thread-scoped checkpoint memory
+│   └── tutorials/
+│       ├── concept-langgraph-workflow.md
+│       └── interactive/
+│           └── langgraph-workflow/  # Agent-loop and memory diagrams
 ├── docs/                            # Design and implementation records
 ├── .env-sample                      # Safe model and tracing configuration placeholders
 ├── .gitignore                       # Ignored environments, caches, and local settings
@@ -295,7 +306,7 @@ agents-step-by-step/
 └── uv.lock                          # Reproducible dependency resolution
 ```
 
-Folders named `04-langgraph-workflow` and later are planned and will appear as they are implemented.
+Folders named `05-human-approval` and later are planned and will appear as they are implemented.
 
 ## Conventions for the next module
 

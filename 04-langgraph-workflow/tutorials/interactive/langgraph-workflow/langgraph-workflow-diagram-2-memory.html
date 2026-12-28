@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LangGraph checkpoint memory</title>
+<style>
+:root{--surface-0:#FAF9F5;--surface-1:#F0EEE6;--surface-2:#FFFFFF;--text-primary:#1F1E1D;--text-secondary:#5E5D59;--border:rgba(31,30,29,.15);--border-strong:rgba(31,30,29,.3);--bg-accent:#E6F1FB;--text-accent:#185FA5;--border-accent:#85B7EB;--flow:#185FA5;--radius:8px}
+@media(prefers-color-scheme:dark){:root{--surface-0:#1F1E1D;--surface-1:#2A2927;--surface-2:#30302E;--text-primary:#F5F4EE;--text-secondary:#C2C0B6;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.25);--bg-accent:#0C447C;--text-accent:#B5D4F4;--border-accent:#378ADD;--flow:#B5D4F4}}
+*{box-sizing:border-box}body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}header,main{max-width:720px;margin:0 auto;padding:0 20px}header{padding-top:24px}header a{color:var(--text-accent);font-size:14px;text-decoration:none}h1{font-size:22px;font-weight:500;margin:12px 0 4px}header p{color:var(--text-secondary);font-size:15px;margin:0 0 16px}main{padding-bottom:40px}.controls{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;cursor:pointer}button:hover{background:var(--surface-1)}button.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}button:focus-visible{outline:2px solid var(--border-accent);outline-offset:2px}button:disabled{opacity:.4;cursor:default}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.legend{font-size:13px;color:var(--text-secondary)}.node,.flow{transition:opacity .2s}.node{cursor:pointer}.node.dim,.flow.dim{opacity:.2}.node.active,.flow.active{opacity:1}.node:focus-visible{outline:2px solid var(--border-accent);outline-offset:3px}.node:hover>rect{stroke-width:2}.th{font-size:14px;font-weight:500;fill:var(--text-primary)}.ts{font-size:12px;fill:var(--text-secondary)}.flow{fill:none;stroke:var(--flow);stroke-width:1.8;marker-end:url(#arrow)}.flow.active{stroke-dasharray:7 5;animation:move 1s linear infinite}.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th{fill:#444441}.c-gray>.ts{fill:#5F5E5A}.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th{fill:#3C3489}.c-purple>.ts{fill:#534AB7}.c-green>rect{fill:#EAF3DE;stroke:#3B6D11}.c-green>.th{fill:#27500A}.c-green>.ts{fill:#3B6D11}.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th{fill:#085041}.c-teal>.ts{fill:#0F6E56}@media(prefers-color-scheme:dark){.c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th{fill:#D3D1C7}.c-gray>.ts{fill:#B4B2A9}.c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th{fill:#CECBF6}.c-purple>.ts{fill:#AFA9EC}.c-green>rect{fill:#27500A;stroke:#97C459}.c-green>.th{fill:#C0DD97}.c-green>.ts{fill:#97C459}.c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th{fill:#9FE1CB}.c-teal>.ts{fill:#5DCAA5}}.panel{background:var(--surface-2);border:.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:12px}.panel h3{font-size:15px;margin:0 0 5px}.panel p{font-size:14px;color:var(--text-secondary);margin:4px 0}.decision{font-size:12px;color:var(--text-accent)}@keyframes move{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.flow.active{animation:none}}
+</style>
+</head>
+<body>
+<header><a href="../../concept-langgraph-workflow.md">&larr; Back to the LangGraph tutorial</a><h1>Diagram 2: LangGraph checkpoint memory</h1><p>Follow message state into a checkpoint, restore it for one thread, and compare a separate thread. Tutorial section: Part 4.</p></header>
+<main>
+<h2 class="sr-only">Interactive checkpoint memory flow showing same-thread restoration and separate-thread state.</h2>
+<div class="controls" aria-label="Memory steps"><button class="step active" data-step="0" aria-pressed="true">1</button><button class="step" data-step="1" aria-pressed="false">2</button><button class="step" data-step="2" aria-pressed="false">3</button><button class="step" data-step="3" aria-pressed="false">4</button><button id="previous">&larr; Previous</button><button id="next">Next &rarr;</button></div>
+<p class="legend" id="counter">1 / 4</p>
+<svg viewBox="0 0 680 350" role="img" aria-labelledby="title desc">
+<title id="title">Checkpoint memory by thread</title><desc id="desc">The first invocation saves messages under learner-1. The second invocation restores them. A learner-2 checkpoint holds separate state.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--flow)"/></marker></defs>
+<path id="edge-save" class="flow active" d="M150 72H245"/><path id="edge-second" class="flow dim" d="M150 252H245"/><path id="edge-restore" class="flow dim" d="M315 104V128H315V220"/><path id="edge-fresh" class="flow dim" d="M385 72H480"/>
+<text x="162" y="58" class="ts">save</text><text x="162" y="238" class="ts">new message</text><text x="325" y="165" class="ts">restore</text><text x="397" y="58" class="ts">separate</text>
+<g id="first" class="node c-gray active" data-info="first" tabindex="0" role="button"><rect x="20" y="40" width="130" height="64" rx="8"/><text x="85" y="66" text-anchor="middle" class="th">First invocation</text><text x="85" y="88" text-anchor="middle" class="ts">weather question</text></g>
+<g id="saved" class="node c-teal active" data-info="saved" tabindex="0" role="button"><rect x="245" y="40" width="140" height="64" rx="8"/><text x="315" y="66" text-anchor="middle" class="th">learner-1</text><text x="315" y="88" text-anchor="middle" class="ts">checkpoint</text></g>
+<g id="second" class="node c-purple dim" data-info="second" tabindex="0" role="button"><rect x="20" y="220" width="130" height="64" rx="8"/><text x="85" y="246" text-anchor="middle" class="th">Second invocation</text><text x="85" y="268" text-anchor="middle" class="ts">new user message</text></g>
+<g id="restored" class="node c-green dim" data-info="restored" tabindex="0" role="button"><rect x="245" y="220" width="140" height="64" rx="8"/><text x="315" y="246" text-anchor="middle" class="th">Restored messages</text><text x="315" y="268" text-anchor="middle" class="ts">same thread</text></g>
+<g id="fresh" class="node c-teal dim" data-info="fresh" tabindex="0" role="button"><rect x="480" y="40" width="170" height="64" rx="8"/><text x="565" y="66" text-anchor="middle" class="th">learner-2 checkpoint</text><text x="565" y="88" text-anchor="middle" class="ts">separate state</text></g>
+</svg>
+<p class="legend">InMemorySaver keeps checkpoints for the current process. Select any box for its role.</p>
+<div class="panel" aria-live="polite"><h3 id="detail-title">Save the first run</h3><p id="detail-text">The weather question, tool exchange, and answer are checkpointed under learner-1.</p><p class="decision" id="detail-decision">Decisions: AD-08, AD-09</p></div>
+</main>
+<script>
+(function(){
+  const steps=[
+    ["Save the first run","The weather question, tool exchange, and answer are checkpointed under learner-1.",["first","saved"],"AD-08, AD-09",["edge-save"]],
+    ["Supply a new message","The second invocation supplies only Which city did I ask about?",["second"],"AD-09",["edge-second"]],
+    ["Restore the thread","The learner-1 checkpointer restores earlier messages before the assistant runs.",["saved","restored","second"],"AD-08, AD-09",["edge-restore" ]],
+    ["Separate another thread","The learner-2 checkpoint starts with separate state for that conversation.",["fresh"],"AD-10",["edge-fresh"]]
+  ];
+  const info={
+    first:["First invocation","The weather graph produces a complete message history, including the tool exchange.","AD-09"],
+    saved:["learner-1 checkpoint","InMemorySaver stores the graph state under the configurable thread ID for this process.","AD-08"],
+    second:["Second invocation","The application supplies a new HumanMessage while reusing the learner-1 configuration.","AD-09"],
+    restored:["Restored messages","The checkpointer combines restored thread state with the new message before the assistant runs.","AD-08, AD-09"],
+    fresh:["learner-2 checkpoint","A different thread ID selects separate state, so earlier learner-1 messages are absent.","AD-10"]
+  };
+  const names=Object.keys(info);
+  const edges=["edge-save","edge-second","edge-restore" ,"edge-fresh"];
+  let current=0;
+  function show(title,text,decision){document.getElementById('detail-title').textContent=title;document.getElementById('detail-text').textContent=text;document.getElementById('detail-decision').textContent='Decisions: '+decision;}
+  function render(){
+    const [label,text,active,decision,activeEdges]=steps[current];
+    names.forEach(name=>{const element=document.getElementById(name);element.classList.toggle('active',active.includes(name));element.classList.toggle('dim',!active.includes(name));});
+    edges.forEach(id=>{const element=document.getElementById(id);element.classList.toggle('active',activeEdges.includes(id));element.classList.toggle('dim',!activeEdges.includes(id));});
+    document.querySelectorAll('.step').forEach((button,index)=>{button.classList.toggle('active',index===current);button.setAttribute('aria-pressed',index===current?'true':'false');});
+    document.getElementById('counter').textContent=(current+1)+' / 4';
+    show(label,text,decision);
+    document.getElementById('previous').disabled=current===0;
+    document.getElementById('next').disabled=current===steps.length-1;
+  }
+  document.querySelectorAll('.step').forEach(button=>button.addEventListener('click',()=>{current=Number(button.dataset.step);render();}));
+  document.getElementById('previous').addEventListener('click',()=>{if(current>0){current--;render();}});
+  document.getElementById('next').addEventListener('click',()=>{if(current<steps.length-1){current++;render();}});
+  document.querySelectorAll('.node').forEach(node=>{const explain=()=>{const item=info[node.id];show(item[0],item[1],item[2]);};node.addEventListener('click',explain);node.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();explain();}});});
+  render();
+})();
+</script>
+</body>
+</html>

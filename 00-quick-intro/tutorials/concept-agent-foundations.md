@@ -461,7 +461,7 @@ A model generates messages, an agent surrounds that model with a harness and too
 6. Which responsibilities does an agent harness add?
 7. Why can changing a model identifier still require application testing?
 
-Check your answers against Parts 1, 2, and 5, then continue to [your first agent](../../01-simple-agent/tutorials/concept-simple-agent.md).
+Check your answers against Parts 1, 2, and 5. Explore [how `init_chat_model` chooses a Python class](concept-init-chat-model.md) before building [your first agent](../../01-simple-agent/tutorials/concept-simple-agent.md).
 
 ## Official references
 

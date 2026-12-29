@@ -28,22 +28,24 @@ Learn how to build a stateful graph, expose an agent's model-and-tool loop, and 
 
 ### Everyday analogy
 
-Think of an assembly line with a shared clipboard. Each station reads the clipboard, completes one job, and adds its result. Signposts between stations choose the next destination. A saved clipboard lets a later shift continue the same job.
+Think of an assembly line with a shared clipboard. LangChain supplies the model and tool interfaces used at a station. LangGraph defines the stations, clipboard, and signposts. Each station reads the clipboard, completes one job, and adds its result. Signposts between stations choose the next destination. A saved clipboard lets a later shift continue the same job.
 
 The clipboard is the state, stations are nodes, signposts are edges, and the saved clipboard is a checkpoint.
 
-### What changes after `create_agent`
+### LangChain and LangGraph responsibilities
 
-In [`02-agent-loop/code/2-langchain_agent_loop.py`](../../02-agent-loop/code/2-langchain_agent_loop.py), `create_agent` supplies the model-tool-result loop. This lesson builds a similar loop with visible graph components.
+**LangChain** provides standard interfaces for models, tools, prompts, and messages, plus higher-level agents such as `create_agent`. **LangGraph** controls explicit execution through state, nodes, edges, and checkpoints. LangGraph can also orchestrate plain Python functions without LangChain.
 
-| Responsibility | `create_agent` | This LangGraph lesson |
+In [`02-agent-loop/code/2-langchain_agent_loop.py`](../../02-agent-loop/code/2-langchain_agent_loop.py), `create_agent` supplies the model-tool-result loop. This lesson keeps LangChain's model and tool integration but uses LangGraph to make the orchestration visible.
+
+| Responsibility | LangChain | LangGraph in this lesson |
 | --- | --- | --- |
-| Message state | Managed by the agent harness | Declared with `MessagesState` |
-| Model call | Internal agent step | Explicit `assistant` node |
-| Tool selection check | Internal routing | `tools_condition` conditional edge |
-| Tool execution | Internal tool step | Explicit `ToolNode` |
-| Result returns to model | Internal loop | Explicit `tools -> assistant` edge |
-| Memory | Supplied checkpointer | Compiled graph with `InMemorySaver` and `thread_id` |
+| Model access | `ChatOllama` provides a standard chat-model interface | The `assistant` node decides when to invoke the model |
+| Tool integration | `@tool` describes the weather function, and `bind_tools` supplies its schema to the model | `ToolNode` executes the requested tool |
+| Agent loop | `create_agent` supplies a ready-made loop | The `assistant` node, `tools` node, and returning edge expose the loop |
+| Message state | Message classes represent model interactions | `MessagesState` accumulates those messages |
+| Routing | The model response can contain a structured tool request | `tools_condition` selects the tool or end path |
+| Memory | Higher-level agents can accept a checkpointer | Graph compilation and `thread_id` make state restoration explicit |
 
 ### Core ideas
 
@@ -55,15 +57,17 @@ In [`02-agent-loop/code/2-langchain_agent_loop.py`](../../02-agent-loop/code/2-l
 6. **Checkpoints** save state so later invocations can restore it.
 7. **Thread IDs** identify separate checkpointed conversations.
 
-### When LangGraph fits
+### When to use LangChain, LangGraph, or plain Python
 
-| Situation | Fit | Reason |
+| Situation | Best fit | Reason |
 | --- | --- | --- |
-| You need to inspect or control each orchestration step | Strong | Nodes and edges make responsibilities visible |
-| Execution branches from model output or application data | Strong | Conditional edges represent the decision |
-| A workflow needs resumable or thread-scoped state | Strong | Checkpointers integrate with graph execution |
-| One direct model call is enough | Unnecessary | A plain `model.invoke` is smaller |
-| LangChain's standard agent loop already meets the learning goal | Unnecessary | `create_agent` needs less orchestration code |
+| A prompt, model call, and output parser form a simple sequence | LangChain | Standard components handle the sequence without graph setup |
+| LangChain's standard agent loop already meets the goal | LangChain with `create_agent` | The ready-made loop needs less orchestration code |
+| You need to inspect or control each orchestration step | LangGraph | Nodes and edges make responsibilities visible |
+| Execution branches or loops from model output or application data | LangGraph | Conditional edges and returning edges represent those paths |
+| A workflow needs resumable or thread-scoped state | LangGraph | Checkpointers integrate with graph execution |
+| Multiple nodes or agents share structured state | LangGraph | A state schema and reducers coordinate their updates |
+| Ordinary functions follow a fixed sequence with no branching, looping, pausing, or resuming | Plain Python | Direct function calls are smaller and clearer |
 
 ### Common mistakes
 
@@ -75,6 +79,10 @@ In [`02-agent-loop/code/2-langchain_agent_loop.py`](../../02-agent-loop/code/2-l
 - Treating a successful process exit as proof that the model actually called the tool.
 
 ### How LangGraph shows up in interviews
+
+**Question:** What is the difference between LangChain and LangGraph?
+
+**Answer:** LangChain provides model and tool building blocks, while LangGraph controls stateful execution with explicit branches, loops, and checkpoints.
 
 **Question:** What is the difference between a node and an edge?
 
@@ -403,6 +411,7 @@ Next, `05-human-approval` will add a pause for learner confirmation before selec
 
 ## Official references
 
+- [LangChain overview](https://docs.langchain.com/oss/python/langchain/overview)
 - [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)
 - [LangGraph graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
 - [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence)

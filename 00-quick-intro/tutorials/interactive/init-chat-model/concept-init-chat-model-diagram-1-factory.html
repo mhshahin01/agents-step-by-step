@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside init_chat_model | Interactive factory</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper:#FAF9F5; --card:#FFFFFF; --muted:#F0EEE6; --ink:#1F1E1D; --sub:#5E5D59;
+  --line:#D4D2CA; --edge:#838179; --blue:#185FA5; --wash:#E6F1FB;
+  --app:#534AB7; --app-bg:#EEEDFE; --runtime:#0F6E56; --runtime-bg:#E1F5EE;
+  --warn:#854F0B; --warn-bg:#FAEEDA; --error:#A32D2D; --error-bg:#FCEBEB;
+  --radius:8px; --gap:12px; --mono:Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --paper:#1F1E1D; --card:#30302E; --muted:#2A2927; --ink:#F5F4EE; --sub:#C2C0B6;
+    --line:#565653; --edge:#96948D; --blue:#B5D4F4; --wash:#0C447C;
+    --app:#CECBF6; --app-bg:#3C3489; --runtime:#9FE1CB; --runtime-bg:#085041;
+    --warn:#FAC775; --warn-bg:#633806; --error:#F7C1C1; --error-bg:#791F1F;
+  }
+}
+* { box-sizing:border-box }
+body { margin:0 auto; padding:24px 20px 40px; max-width:720px; background:var(--paper); color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,sans-serif }
+a { color:var(--blue); text-underline-offset:3px; font-size:14px }
+h1 { font-size:clamp(23px,4vw,28px); font-weight:600; letter-spacing:-.025em; line-height:1.2; margin:12px 0 6px }
+h2 { margin:0; font-size:18px; line-height:1.3 }
+p { margin:4px 0; font-size:15px; color:var(--sub) }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+header, .row, .options, .nav { display:flex; gap:8px; flex-wrap:wrap; align-items:center }
+header, .nav { justify-content:space-between }
+header span, .row b, .options, .nav span, .chips, footer { font-size:13px; color:var(--sub) }
+.controls { display:grid; gap:9px; margin:18px 0 var(--gap) }
+.row b { width:64px; font-weight:600 }
+button { padding:6px 13px; background:var(--card); color:var(--ink); font:inherit; font-size:14px; border:1px solid var(--edge); border-radius:var(--radius); cursor:pointer }
+button:hover:enabled { border-color:var(--blue); background:var(--wash); color:var(--blue) }
+button[aria-pressed="true"] { color:var(--blue); background:var(--wash); border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue); font-weight:600 }
+button:disabled { opacity:.48; cursor:default }
+:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+[hidden] { display:none!important }
+.options { gap:6px 20px; padding-inline-start:72px }
+label { display:flex; align-items:center; gap:6px; cursor:pointer; min-height:26px }
+input { margin:0; width:16px; height:16px; accent-color:var(--blue) }
+code, pre, #models button { font:14px/1.55 var(--mono) }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:10px 12px; border-radius:var(--radius); background:var(--muted) }
+#prefix { color:var(--runtime); font-weight:bold }
+#suffix { color:var(--app); font-weight:bold }
+svg { display:block; width:100%; margin-block:6px }
+.route { fill:none; stroke:var(--line); stroke-width:2 }
+.route.on { stroke:var(--blue); stroke-width:2.5; stroke-dasharray:6 4; animation:flow 1s linear infinite }
+@keyframes flow { to { stroke-dashoffset:-20 } }
+@media(prefers-reduced-motion:reduce) { .route.on { animation:none } }
+.node { --fg:var(--sub); --bg:var(--muted); cursor:pointer; outline:none }
+.node.app { --fg:var(--app); --bg:var(--app-bg) }
+.node.runtime { --fg:var(--runtime); --bg:var(--runtime-bg) }
+.node.failed { --fg:var(--error); --bg:var(--error-bg) }
+.node rect { stroke:var(--fg); stroke-width:1; fill:var(--bg) }
+.node text { fill:var(--fg); text-anchor:middle; font-size:15px; font-weight:600 }
+.node .small { font:13px var(--mono) }
+.node:hover rect, .node:focus-visible rect, .node.current rect { stroke-width:3 }
+.node:focus-visible rect { stroke:var(--blue); stroke-dasharray:5 3 }
+.panel { padding:14px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius) }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px }
+.chips span { border-radius:20px; background:var(--wash); color:var(--blue); padding:3px 10px }
+#state { color:var(--runtime); background:var(--runtime-bg) }
+#state.warn { color:var(--warn); background:var(--warn-bg) }
+#state.error { color:var(--error); background:var(--error-bg) }
+#detail { color:var(--ink); margin:6px 0 10px; overflow-wrap:anywhere }
+.nav { margin-top:12px }
+#next { color:var(--paper); background:var(--blue); border-color:var(--blue); font-weight:600 }
+footer { margin-top:12px }
+@media(max-width:560px) {
+  body { padding:16px 12px 32px }
+  .row { gap:6px }
+  .row b { width:100% }
+  .options { padding:0 }
+  button { padding:6px 9px }
+  code, pre, #models button { font-size:13px }
+  .panel { padding:10px }
+  .node text { font-size:22px }
+  .node .small { font-size:19px }
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="../../concept-init-chat-model.md">&larr; Back to the tutorial</a>
+  <span>Offline simulation · No requests sent</span>
+</header>
+<main>
+  <h1>Inside <code style="font-size:inherit">init_chat_model</code></h1>
+  <p>Change the Gemma tag, then switch providers. Which part of the constructor changes?</p>
+  <h2 class="sr-only">Select a provider and model to trace the factory from parsing to invocation.</h2>
+  <div class="controls">
+    <div class="row" role="group" aria-label="Provider" id="providers">
+      <b>Provider</b>
+      <button data-key="ollama">Ollama</button>
+      <button data-key="openai">OpenAI</button>
+      <button data-key="anthropic">Anthropic</button>
+    </div>
+    <div class="row" role="group" aria-label="Model" id="models">
+      <b>Model</b>
+      <button data-key="gemma4:e4b">gemma4:e4b</button>
+      <button data-key="gemma4:e2b">gemma4:e2b</button>
+      <code id="hosted" hidden></code>
+    </div>
+    <div class="options" id="options">
+      <label><input id="validate" type="checkbox" checked>Validate on init</label>
+      <label><input id="missing" type="checkbox">Simulate missing tag</label>
+    </div>
+  </div>
+  <pre aria-label="Factory call"><code>model = init_chat_model(<wbr>"<span id="prefix"></span><span id="suffix"></span>"<span id="option"></span>)</code></pre>
+  <svg id="graph" viewBox="0 0 680 326" role="img" aria-labelledby="title desc">
+    <title id="title">From provider prefix to client class</title>
+    <desc id="desc"></desc>
+    <g id="lines" aria-hidden="true"></g>
+    <g id="nodes"></g>
+  </svg>
+  <section class="panel" aria-label="Factory walkthrough">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="chips"><span id="count"></span><span id="state"></span></div>
+      <h2 id="heading"></h2>
+      <p id="detail"></p>
+      <pre><code id="example"></code></pre>
+    </div>
+    <div class="nav">
+      <button id="prev">&larr; Previous</button>
+      <span id="decision"></span>
+      <button id="next">Next &rarr;</button>
+    </div>
+  </section>
+  <footer>Select any box to inspect that step. The blue path shows the chosen integration. Hosted examples assume valid credentials and model access.</footer>
+  <noscript>Enable JavaScript for the interactive trace or use the static walkthrough in the tutorial.</noscript>
+</main>
+<script>
+const providers = {
+  ollama: { name: "ChatOllama", model: "gemma4:e4b" },
+  openai: { name: "ChatOpenAI", model: "gpt-6.1-sol", key: "OPENAI_API_KEY" },
+  anthropic: { name: "ChatAnthropic", model: "claude-sonnet-4-6", key: "ANTHROPIC_API_KEY" }
+};
+const byId = id => document.getElementById(id);
+const mobile = matchMedia("(max-width:560px)");
+let provider = "ollama";
+let step = 0;
+
+function svgElement(tag, attributes, parent, text) {
+  const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  if (text) element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function drawGraph(client, stopAt, missing) {
+  const compact = mobile.matches;
+  const height = compact ? 86 : 59;
+  const gap = compact ? 45 : 29;
+  const row = height + gap;
+  const top = 5;
+  const width = compact ? 598 : 398;
+  const nodes = byId("nodes");
+  const lines = byId("lines");
+  const focusId = nodes.contains(document.activeElement) ? document.activeElement.id : null;
+  nodes.replaceChildren();
+  lines.replaceChildren();
+  byId("graph").setAttribute("viewBox", "0 0 680 " + (row * 3 + height + 10));
+  byId("desc").textContent = provider + " selects " + client.name + " with model " + client.model +
+    (missing ? (stopAt === 2 ? ". Validation stops construction." : ". Invocation fails.") : ". Invocation requests a response.");
+
+  function route(d, on) {
+    svgElement("path", { d, class: on ? "route on" : "route" }, lines);
+  }
+
+  function box(id, index, x, size, title, subtitle, tone, key) {
+    const y = top + index * row;
+    const current = step === index && (!key || key === provider);
+    const action = () => {
+      if (key) provider = key;
+      step = index;
+      render();
+    };
+    const group = svgElement("g", {
+      id, role:"button", tabindex:0, class:"node " + tone + (current ? " current" : ""),
+      "aria-label":title + ", " + subtitle, "aria-pressed":current
+    }, nodes);
+    svgElement("rect", { x:x-size/2, y, width:size, height, rx:9 }, group);
+    svgElement("text", { x, y:y+height*.41 }, group, title);
+    svgElement("text", { x, y:y+height*.78, class:"small" }, group, subtitle);
+    group.addEventListener("click", action);
+    group.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        action();
+      }
+    });
+  }
+
+  box("parse", 0, 340, width, "1. Parse the identifier", provider + "  |  " + client.model, "app");
+  const keys = Object.keys(providers);
+  keys.sort((a, b) => Number(a === provider) - Number(b === provider));
+  for (const key of keys) {
+    const x = 340 + (Object.keys(providers).indexOf(key) - 1) * 228;
+    const on = key === provider;
+    for (const index of [0, 1]) {
+      const y = top + index * row + height;
+      const from = index ? x : 340;
+      const to = index ? 340 : x;
+      route(`M${from} ${y} C${from} ${y+gap*.65} ${to} ${y+gap*.35} ${to} ${y+gap}`, on);
+    }
+    box("branch-" + key, 1, x, 212, (on ? "2. " : "") + providers[key].name,
+      compact ? key : "langchain_" + key, on ? "runtime" : "", key);
+  }
+  const y = top + 2 * row + height;
+  route(`M340 ${y} v${gap}`, stopAt === 3);
+  box("construct", 2, 340, width, stopAt === 2 ? "3. Validation fails" : "3. Construct the client",
+    client.name + ' · model="' + client.model + '"', stopAt === 2 ? "failed" : "app");
+  box("invoke", 3, 340, width, stopAt === 2 ? "4. Invocation skipped" : "4. Invoke the client",
+    stopAt === 2 ? "No client returned" : missing ? "Model unavailable" : "model.invoke(prompt) → AIMessage",
+    stopAt === 2 ? "" : missing ? "failed" : "runtime");
+  if (focusId) byId(focusId).focus({preventScroll:true});
+}
+
+function render() {
+  const client = providers[provider];
+  const local = provider === "ollama";
+  const validate = local && byId("validate").checked;
+  const missing = local && byId("missing").checked;
+  const stopAt = missing && validate ? 2 : 3;
+  const options = local ? ", validate_model_on_init=" + (validate ? "True" : "False") : "";
+  const moduleName = "langchain_" + provider;
+  const ctor = client.name + '(model="' + client.model + '"' + options + ')';
+  const destination = local ? "the local Ollama service" : "the hosted " + provider + " service";
+  const stages = [
+    {
+      title:"Read the provider and model separately",
+      detail:`The prefix “${provider}” picks the integration. Everything after the first colon becomes the model argument${local ? ", including the colon before the tag" : ""}.`,
+      code:`_parse_model("${provider}:${client.model}", None)\n→ ("${client.model}", "${provider}")`,
+      state:"Model name preserved", decision:"AD-02, AD-03"
+    },
+    {
+      title:"Resolve " + client.name + " from the registry",
+      detail:`On the first lookup, LangChain imports ${moduleName} and finds ${client.name}. A later lookup for “${provider}” reuses the creator, even if the model name changes.`,
+      code:`_BUILTIN_PROVIDERS["${provider}"][:2]\n→ ("${moduleName}", "${client.name}")`,
+      state:"Cache key · " + provider, decision:"AD-04, AD-05"
+    },
+    {
+      title:stopAt === 2 ? "Stop during construction" : "Create a fresh " + client.name,
+      detail:local
+        ? validate
+          ? missing
+            ? "Ollama lists its models. This tag is missing, so construction raises an error. Install the tag or choose one shown by ollama list."
+            : "ChatOllama checks the tag against Ollama’s model list. The check succeeds here. No prompt has been sent."
+          : "The constructor skips the model list check. Even a missing tag can produce a client. Try the invocation step next."
+        : `The example script checks ${client.key} before calling the factory. The constructor receives the model name without the provider prefix or Ollama options.`,
+      code:`from ${moduleName} import ${client.name}\nmodel = ${ctor}`,
+      state:stopAt === 2 ? "Missing tag" : local && !validate ? "Validation off" : "Client ready",
+      decision:local ? validate ? "AD-06, AD-07" : "AD-08" : "AD-09"
+    },
+    {
+      title:missing ? "The request fails at invocation" : "Send the same question",
+      detail:missing
+        ? "The client exists, but Ollama cannot generate a reply for the missing tag. Enable validation to catch this one step earlier."
+        : `The ${client.name} client formats the question for ${destination} and requests ${client.model}. The application receives an AIMessage and reads its content.`,
+      code:'response = model.invoke("Why do parrots talk?")' + (missing ? "" : "\nprint(response.content)"),
+      state:missing ? "Missing tag" : local ? "Local inference" : "Hosted inference",
+      decision:"AD-10"
+    }
+  ];
+  step = Math.min(step, stopAt);
+  document.querySelectorAll("#providers button").forEach(button => {
+    button.setAttribute("aria-pressed", button.dataset.key === provider);
+  });
+  document.querySelectorAll("#models button").forEach(button => {
+    button.hidden = !local;
+    button.setAttribute("aria-pressed", button.dataset.key === client.model);
+  });
+  byId("options").hidden = !local;
+  byId("hosted").hidden = local;
+  byId("hosted").textContent = client.model;
+  byId("prefix").textContent = provider + ":";
+  byId("suffix").textContent = client.model;
+  byId("option").textContent = options;
+  const stage = stages[step];
+  byId("count").textContent = "Step " + (step + 1) + " of 4";
+  byId("heading").textContent = stage.title;
+  byId("detail").textContent = stage.detail;
+  byId("example").textContent = stage.code;
+  byId("decision").textContent = stage.decision;
+  byId("state").textContent = stage.state;
+  byId("state").className = missing && step === stopAt ? "error" : local && !validate && step === 2 ? "warn" : "";
+  byId("prev").disabled = step === 0;
+  byId("next").textContent = step === stopAt ? "Restart" : "Next →";
+  byId("next").onclick = () => { step = step === stopAt ? 0 : step + 1; render(); };
+  drawGraph(client, stopAt, missing);
+}
+
+document.querySelectorAll("#providers button").forEach(button => {
+  button.onclick = () => { provider = button.dataset.key; render(); };
+});
+document.querySelectorAll("#models button").forEach(button => {
+  button.onclick = () => { providers.ollama.model = button.dataset.key; render(); };
+});
+byId("options").onchange = render;
+byId("prev").onclick = () => { step = Math.max(0, step - 1); render(); };
+mobile.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

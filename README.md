@@ -45,7 +45,7 @@ When resuming, continue with the next task rather than recreating completed modu
 | [`2-openai_model.py`](00-quick-intro/code/2-openai_model.py) | Make the same direct call with an optional hosted OpenAI model | `uv run python 00-quick-intro/code/2-openai_model.py` |
 | [`3-anthropic_model.py`](00-quick-intro/code/3-anthropic_model.py) | Make the same direct call with an optional hosted Anthropic model | `uv run python 00-quick-intro/code/3-anthropic_model.py` |
 
-Start with the [quick-intro folder guide](00-quick-intro/quick-intro-readme.md). The [agent-foundations tutorial](00-quick-intro/tutorials/concept-agent-foundations.md) explains models, prompts, messages, context, tools, agents, state, and memory, with two interactive diagrams. The local Ollama module was verified with a real model call. OpenAI and Anthropic calls require optional accounts and API keys.
+Start with the [quick-intro folder guide](00-quick-intro/quick-intro-readme.md). The [agent-foundations tutorial](00-quick-intro/tutorials/concept-agent-foundations.md) explains models, prompts, messages, context, tools, agents, state, and memory, with two interactive diagrams. [Inside `init_chat_model`](00-quick-intro/tutorials/concept-init-chat-model.md) lets you switch models and providers in an interactive factory diagram. The local Ollama module was verified with a real model call. OpenAI and Anthropic calls require optional accounts and API keys.
 
 ### Completed: `01-simple-agent`
 

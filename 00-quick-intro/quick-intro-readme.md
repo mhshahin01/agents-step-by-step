@@ -6,9 +6,9 @@ Run a language model before building an agent. This folder introduces the smalle
 
 1. Read the [agent-foundations tutorial](tutorials/concept-agent-foundations.md) to understand models, prompts, messages, context, tools, agents, state, and memory.
 2. Run the local Ollama module and inspect the returned response.
-3. Compare the optional OpenAI and Anthropic modules. Add a hosted key only for a provider you want to use.
-4. Try the two interactive diagrams to follow a direct model call and see which components turn a model into an agent.
-5. Continue to `01-simple-agent` when you can explain why these three modules are model calls rather than agents.
+3. Read [Inside `init_chat_model`](tutorials/concept-init-chat-model.md). Switch Gemma tags in the factory diagram, then switch providers and watch which Python class changes.
+4. Compare the optional OpenAI and Anthropic modules. Add a hosted key only for a provider you want to use.
+5. Try the agent-foundations diagrams below, then continue to `01-simple-agent` when you can explain why these three modules are direct model calls.
 
 For installation and the shared Ollama setup, see the [root prerequisites](../README.md#prerequisites) and [quick start](../README.md#quick-start).
 
@@ -24,6 +24,7 @@ The hosted examples may incur provider charges. They need network access and you
 
 ## Interactive diagrams
 
+- [Trace the model factory](tutorials/interactive/init-chat-model/concept-init-chat-model-diagram-1-factory.html) to follow a model identifier through parsing, provider lookup, construction, and invocation offline.
 - [Follow a direct model call](tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-1-request-path.html): switch providers, step through invocation, and inspect what each component does.
 - [Build from model to agent](tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-2-building-blocks.html): compare a model, a model with context, an agent, and an agent with memory.
 

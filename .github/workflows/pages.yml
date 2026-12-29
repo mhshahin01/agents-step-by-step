@@ -36,15 +36,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          source_count=$(find . -path './_site' -prune -o -type f -path './*/tutorials/interactive/*.html' | wc -l)
           mkdir _site
           cp docs/pages/index.html _site/index.html
           while IFS= read -r -d '' source; do
             relative="${source#./}"
             mkdir -p "_site/$(dirname "$relative")"
             cp "$source" "_site/$relative"
-          done < <(find . -type f -path './*/tutorials/interactive/*.html' -print0)
+          done < <(find . -path './_site' -prune -o -type f -path './*/tutorials/interactive/*.html' -print0)
           touch _site/.nojekyll
-          source_count=$(find . -type f -path './*/tutorials/interactive/*.html' | wc -l)
           site_count=$(find _site -type f -name '*.html' | wc -l)
           test "$((source_count + 1))" -eq "$site_count"
 

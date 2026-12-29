@@ -2,12 +2,12 @@
 
 Learn how to build a stateful graph, expose an agent's model-and-tool loop, and restore conversation state with checkpoints. Every example runs locally, and the weather tool returns deterministic learning data.
 
-> **About the diagrams:** Keep the `interactive` folder beside this tutorial so these links work.
+> **About the diagrams:** These links open the hosted interactive versions on GitHub Pages.
 >
 > | Diagram | What you can do | Tutorial section |
 > | --- | --- | --- |
-> | [1. LangGraph agent loop](interactive/langgraph-workflow/langgraph-workflow-diagram-1-agent-loop.html) | Step through the model decision, tool execution, returning edge, and final answer. | Part 3 |
-> | [2. LangGraph checkpoint memory](interactive/langgraph-workflow/langgraph-workflow-diagram-2-memory.html) | Compare same-thread restoration with separate-thread state. | Part 4 |
+> | [1. LangGraph agent loop](https://mhshahin01.github.io/agents-step-by-step/04-langgraph-workflow/tutorials/interactive/langgraph-workflow/langgraph-workflow-diagram-1-agent-loop.html) | Step through the model decision, tool execution, returning edge, and final answer. | Part 3 |
+> | [2. LangGraph checkpoint memory](https://mhshahin01.github.io/agents-step-by-step/04-langgraph-workflow/tutorials/interactive/langgraph-workflow/langgraph-workflow-diagram-2-memory.html) | Compare same-thread restoration with separate-thread state. | Part 4 |
 
 ## Table of contents
 
@@ -177,7 +177,7 @@ The city survives both updates. The forecast appears after node 1, and the answe
 
 ## Part 3: Module 2: Explicit agent workflow
 
-> **Interactive version:** [Diagram 1: LangGraph agent loop](interactive/langgraph-workflow/langgraph-workflow-diagram-1-agent-loop.html). Start with the model decision, then follow the tool result back to the assistant.
+> **Interactive version:** [Diagram 1: LangGraph agent loop](https://mhshahin01.github.io/agents-step-by-step/04-langgraph-workflow/tutorials/interactive/langgraph-workflow/langgraph-workflow-diagram-1-agent-loop.html). Start with the model decision, then follow the tool result back to the assistant.
 
 Open [`2-agent_workflow.py`](../code/2-agent_workflow.py). This module uses local Gemma to choose and execute the same weather tool through visible graph responsibilities.
 
@@ -252,7 +252,7 @@ The blank first `AIMessage` content is expected in this run because that message
 
 ## Part 4: Module 3: Checkpoint-backed memory
 
-> **Interactive version:** [Diagram 2: LangGraph checkpoint memory](interactive/langgraph-workflow/langgraph-workflow-diagram-2-memory.html). Compare the restored `learner-1` state with the separate `learner-2` state.
+> **Interactive version:** [Diagram 2: LangGraph checkpoint memory](https://mhshahin01.github.io/agents-step-by-step/04-langgraph-workflow/tutorials/interactive/langgraph-workflow/langgraph-workflow-diagram-2-memory.html). Compare the restored `learner-1` state with the separate `learner-2` state.
 
 Open [`3-memory_workflow.py`](../code/3-memory_workflow.py). The graph keeps the same assistant, conditional route, tool node, and returning edge.
 

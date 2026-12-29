@@ -30,8 +30,8 @@ For installation, Ollama, and the shared model setup, see the [root prerequisite
 
 - [AgentState concepts](tutorials/concept-langchain-agentstate.md): state fields, middleware, tools, reducers, and checkpoints.
 - [InMemorySaver concepts](tutorials/concept-langchain-inmemory-checkpoint.md): checkpoints, threads, recovery, and process memory limits.
-- [Simple-agent interactive loop](tutorials/interactive/simple-agent-diagram-1-agent-loop.html): follow the first agent's execution.
-- [AgentState diagrams](tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-1-one-request.html) and [checkpoint diagrams](tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-1-checkpoints.html): explore the later memory concepts visually.
+- [Simple-agent interactive loop](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/simple-agent-diagram-1-agent-loop.html): follow the first agent's execution.
+- [AgentState diagrams](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-1-one-request.html) and [checkpoint diagrams](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-1-checkpoints.html): explore the later memory concepts visually.
 
 ## Next folder
 

@@ -12,8 +12,8 @@ Learn how to make agent orchestration explicit with LangGraph. The lesson starts
 
 ## Interactive diagrams
 
-- [Step through the LangGraph agent loop](tutorials/interactive/langgraph-workflow/langgraph-workflow-diagram-1-agent-loop.html).
-- [Explore checkpoint memory by thread ID](tutorials/interactive/langgraph-workflow/langgraph-workflow-diagram-2-memory.html).
+- [Step through the LangGraph agent loop](https://mhshahin01.github.io/agents-step-by-step/04-langgraph-workflow/tutorials/interactive/langgraph-workflow/langgraph-workflow-diagram-1-agent-loop.html).
+- [Explore checkpoint memory by thread ID](https://mhshahin01.github.io/agents-step-by-step/04-langgraph-workflow/tutorials/interactive/langgraph-workflow/langgraph-workflow-diagram-2-memory.html).
 
 ## Module map
 

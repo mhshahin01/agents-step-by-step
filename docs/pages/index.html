@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents step by step | Interactive diagrams</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #FAF9F5;
+  --card: #FFFFFF;
+  --ink: #1F1E1D;
+  --sub: #5E5D59;
+  --line: #D4D2CA;
+  --accent: #185FA5;
+  --wash: #E6F1FB;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1F1E1D;
+    --card: #30302E;
+    --ink: #F5F4EE;
+    --sub: #C2C0B6;
+    --line: #565653;
+    --accent: #B5D4F4;
+    --wash: #0C447C;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 "Segoe UI", system-ui, sans-serif;
+}
+header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 48px; padding-bottom: 24px; }
+h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 42px); line-height: 1.2; }
+p { color: var(--sub); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.repository { display: inline-block; margin-top: 12px; }
+.lesson {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.lesson h2 { margin: 0 0 4px; font-size: 21px; }
+.lesson > p { margin: 0 0 14px; }
+.diagrams { display: grid; gap: 10px; padding: 0; list-style: none; }
+.diagrams li { padding: 12px 14px; background: var(--wash); border-radius: 8px; }
+.diagrams a { font-weight: 600; text-decoration: none; }
+.diagrams a:hover { text-decoration: underline; }
+.diagrams p { margin: 3px 0 0; font-size: 14px; }
+footer { padding-top: 12px; padding-bottom: 40px; color: var(--sub); font-size: 14px; }
+@media (max-width: 560px) {
+  header, main, footer { padding-left: 16px; padding-right: 16px; }
+  header { padding-top: 28px; }
+  .lesson { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agents step by step</h1>
+  <p>Interactive diagrams for the runnable Python lessons. Every diagram runs in your browser without a backend.</p>
+  <a class="repository" href="https://github.com/mhshahin01/agents-step-by-step">View the repository on GitHub</a>
+</header>
+<main>
+  <section class="lesson" aria-labelledby="lesson-00">
+    <h2 id="lesson-00">00. Quick intro</h2>
+    <p>Understand direct model calls, model initialization, and the components that turn a model into an agent.</p>
+    <ul class="diagrams">
+      <li><a href="00-quick-intro/tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-1-request-path.html">Follow a direct model call</a><p>Switch providers and step through initialization, invocation, and the returned message.</p></li>
+      <li><a href="00-quick-intro/tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-2-building-blocks.html">Build from model to agent</a><p>Compare the responsibilities added by context, tools, orchestration, and memory.</p></li>
+      <li><a href="00-quick-intro/tutorials/interactive/init-chat-model/concept-init-chat-model-diagram-1-factory.html">Inside init_chat_model</a><p>Follow the provider prefix through class selection, construction, and invocation.</p></li>
+    </ul>
+  </section>
+
+  <section class="lesson" aria-labelledby="lesson-01">
+    <h2 id="lesson-01">01. Simple agent</h2>
+    <p>Explore tool calling, agent state, checkpoints, restarts, and concurrent message updates.</p>
+    <ul class="diagrams">
+      <li><a href="01-simple-agent/tutorials/interactive/simple-agent-diagram-1-agent-loop.html">Simple agent loop</a><p>Step through the messages and select each component.</p></li>
+      <li><a href="01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-1-one-request.html">AgentState: One request</a><p>Watch state fill up during a refund request.</p></li>
+      <li><a href="01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-2-saving-state.html">AgentState: Saving state</a><p>Send messages with and without a checkpointer.</p></li>
+      <li><a href="01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-3-where-data-lives.html">AgentState: Where data lives</a><p>Choose the right owner for each value.</p></li>
+      <li><a href="01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-1-checkpoints.html">Checkpoints in one run</a><p>Follow a normal run, a failure, an approval, and a return to a checkpoint.</p></li>
+      <li><a href="01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-2-restart.html">Checkpoint memory after a restart</a><p>Compare in-memory and persistent state.</p></li>
+      <li><a href="01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-3-two-at-once.html">Two messages at once</a><p>See how concurrent updates can lose a message and how reducers help.</p></li>
+    </ul>
+  </section>
+
+  <section class="lesson" aria-labelledby="lesson-02">
+    <h2 id="lesson-02">02. Agent loop</h2>
+    <p>Inspect the model, harness, tool, and growing message history.</p>
+    <ul class="diagrams">
+      <li><a href="02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-1-execution.html">Follow the execution</a><p>Compare the manual and LangChain versions of the loop.</p></li>
+      <li><a href="02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-2-messages.html">Follow the messages</a><p>Watch a tool request and its correlated result enter the conversation.</p></li>
+    </ul>
+  </section>
+
+  <section class="lesson" aria-labelledby="lesson-03">
+    <h2 id="lesson-03">03. Tracing</h2>
+    <p>Compare local execution with hosted tracing and inspect a LangSmith run.</p>
+    <ul class="diagrams">
+      <li><a href="03-tracing/tutorials/interactive/tracing/tracing-diagram-1-observability.html">Tracing and observability</a><p>Compare local execution, LangSmith, and Langfuse.</p></li>
+      <li><a href="03-tracing/tutorials/interactive/langsmith/concept-langsmith-diagram-1-trace-flow.html">Follow a LangSmith trace</a><p>Step through configuration, model execution, the weather tool, and trace inspection.</p></li>
+      <li><a href="03-tracing/tutorials/interactive/langsmith/concept-langsmith-diagram-2-backend-fit.html">Compare backend fit</a><p>Explore priorities for choosing an observability platform.</p></li>
+    </ul>
+  </section>
+
+  <section class="lesson" aria-labelledby="lesson-04">
+    <h2 id="lesson-04">04. LangGraph workflow</h2>
+    <p>Make the agent loop and checkpoint-backed conversation state explicit.</p>
+    <ul class="diagrams">
+      <li><a href="04-langgraph-workflow/tutorials/interactive/langgraph-workflow/langgraph-workflow-diagram-1-agent-loop.html">LangGraph agent loop</a><p>Follow the model decision, tool execution, returning edge, and final answer.</p></li>
+      <li><a href="04-langgraph-workflow/tutorials/interactive/langgraph-workflow/langgraph-workflow-diagram-2-memory.html">LangGraph checkpoint memory</a><p>Compare same-thread restoration with separate-thread state.</p></li>
+    </ul>
+  </section>
+</main>
+<footer>17 interactive diagrams across 5 lessons.</footer>
+</body>
+</html>

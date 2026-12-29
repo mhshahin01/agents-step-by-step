@@ -2,7 +2,7 @@
 
 In `01-simple-agent`, LangChain executed tools and managed messages for you. This folder runs the same weather scenario twice so you can see what happens under the hood and what the framework handles.
 
-> **Study package:** Start with the [agent-loop tutorial](concept-agent-loop.md), then use its [execution diagram](interactive/agent-loop/agent-loop-diagram-1-execution.html) and [message-history diagram](interactive/agent-loop/agent-loop-diagram-2-messages.html) to follow each transition interactively.
+> **Study package:** Start with the [agent-loop tutorial](concept-agent-loop.md), then use its [execution diagram](https://mhshahin01.github.io/agents-step-by-step/02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-1-execution.html) and [message-history diagram](https://mhshahin01.github.io/agents-step-by-step/02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-2-messages.html) to follow each transition interactively.
 
 ## Learning goals
 
@@ -11,7 +11,7 @@ In `01-simple-agent`, LangChain executed tools and managed messages for you. Thi
 - Add tool results to the message history with matching IDs.
 - Compare the manual loop with LangChain `create_agent`.
 
-> **Interactive diagram:** [Follow the agent loop](../../01-simple-agent/tutorials/interactive/simple-agent-diagram-1-agent-loop.html) from the first lesson and compare each step with the code below.
+> **Interactive diagram:** [Follow the agent loop](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/simple-agent-diagram-1-agent-loop.html) from the first lesson and compare each step with the code below.
 
 ## The mental model
 

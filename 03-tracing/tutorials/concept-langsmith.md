@@ -2,12 +2,12 @@
 
 Learn what LangSmith is, why tracing matters, how to enable it with `.env`, and when LangSmith or Langfuse is the better fit.
 
-> **About the diagrams:** Keep the `interactive` folder beside this tutorial so these links work.
+> **About the diagrams:** These links open the hosted interactive versions on GitHub Pages.
 >
 > | Diagram | What you can do | Tutorial sections |
 > | --- | --- | --- |
-> | [1. Follow a LangSmith trace](interactive/langsmith/concept-langsmith-diagram-1-trace-flow.html) | Step through configuration, model execution, the weather tool, and trace inspection. | Parts 1, 2, and 5 |
-> | [2. Compare backend fit](interactive/langsmith/concept-langsmith-diagram-2-backend-fit.html) | Explore LangChain-native, self-hosting, multi-framework, and simple-tracing priorities. | Part 4 |
+> | [1. Follow a LangSmith trace](https://mhshahin01.github.io/agents-step-by-step/03-tracing/tutorials/interactive/langsmith/concept-langsmith-diagram-1-trace-flow.html) | Step through configuration, model execution, the weather tool, and trace inspection. | Parts 1, 2, and 5 |
+> | [2. Compare backend fit](https://mhshahin01.github.io/agents-step-by-step/03-tracing/tutorials/interactive/langsmith/concept-langsmith-diagram-2-backend-fit.html) | Explore LangChain-native, self-hosting, multi-framework, and simple-tracing priorities. | Part 4 |
 
 ## Table of contents
 
@@ -40,7 +40,7 @@ Think of a flight recorder and a flight-operations dashboard. The recorder prese
 
 The agent's logic stays the same. Observability sits around the execution path.
 
-> **Interactive version:** [Diagram 1: Follow a LangSmith trace](interactive/langsmith/concept-langsmith-diagram-1-trace-flow.html)
+> **Interactive version:** [Diagram 1: Follow a LangSmith trace](https://mhshahin01.github.io/agents-step-by-step/03-tracing/tutorials/interactive/langsmith/concept-langsmith-diagram-1-trace-flow.html)
 
 ### Worked example
 
@@ -241,7 +241,7 @@ The local execution and weather-tool call were verified. A hosted LangSmith trac
 | Enterprise LangChain platform with self-hosting | **Evaluate LangSmith** | Self-hosted LangSmith supports observability and related platform features | Enterprise licensing and Kubernetes operations |
 | Simple weather-agent trace | **Either** | Both can show model and tool steps | Pick the platform already available to the learner or team |
 
-> **Interactive version:** [Diagram 2: Compare backend fit](interactive/langsmith/concept-langsmith-diagram-2-backend-fit.html)
+> **Interactive version:** [Diagram 2: Compare backend fit](https://mhshahin01.github.io/agents-step-by-step/03-tracing/tutorials/interactive/langsmith/concept-langsmith-diagram-2-backend-fit.html)
 
 ### Recommended decision process
 
@@ -278,7 +278,7 @@ sequenceDiagram
 
 The application triggers the run. LangChain emits events at invocation startup and during later steps. LangSmith receives them and does not control the agent. This sequence shows conceptual capture points, not a guaranteed span count or synchronous network-delivery timing.
 
-> **Interactive version:** [Diagram 1: Follow a LangSmith trace](interactive/langsmith/concept-langsmith-diagram-1-trace-flow.html). Use the enabled and disabled modes, then watch the event history remain at the inspection step.
+> **Interactive version:** [Diagram 1: Follow a LangSmith trace](https://mhshahin01.github.io/agents-step-by-step/03-tracing/tutorials/interactive/langsmith/concept-langsmith-diagram-1-trace-flow.html). Use the enabled and disabled modes, then watch the event history remain at the inspection step.
 
 ### Read a real LangSmith run
 

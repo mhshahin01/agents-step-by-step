@@ -10,11 +10,11 @@ from langgraph.checkpoint.memory import InMemorySaver
 >
 > | File | What you can do | Tutorial sections |
 > |---|---|---|
-> | [Diagram 1: Checkpoints in one run](interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-1-checkpoints.html) | Step through a normal run, a failure, an approval and a trip back in time | [Part 2](#part-2-why-does-it-exist), [Part 3](#part-3-how-do-you-use-it), [Part 5](#part-5-walkthrough-a-payment-that-fails-once) |
-> | [Diagram 2: Who still remembers?](interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-2-restart.html) | Compare savers after a restart and on a second server | [Part 4](#part-4-when-should-you-use-it) |
-> | [Diagram 3: Two messages at once](interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-3-two-at-once.html) | See how a message gets lost, and how to prevent it | [Part 7](#part-7-what-goes-wrong-and-how-to-fix-it) |
+> | [Diagram 1: Checkpoints in one run](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-1-checkpoints.html) | Step through a normal run, a failure, an approval and a trip back in time | [Part 2](#part-2-why-does-it-exist), [Part 3](#part-3-how-do-you-use-it), [Part 5](#part-5-walkthrough-a-payment-that-fails-once) |
+> | [Diagram 2: Who still remembers?](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-2-restart.html) | Compare savers after a restart and on a second server | [Part 4](#part-4-when-should-you-use-it) |
+> | [Diagram 3: Two messages at once](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-3-two-at-once.html) | See how a message gets lost, and how to prevent it | [Part 7](#part-7-what-goes-wrong-and-how-to-fix-it) |
 >
-> Keep the `interactive` folder beside this file so the links work.
+> These links open the hosted interactive versions on GitHub Pages.
 
 All code was run with Python 3.13, `langchain` 1.7.1, `langgraph` 1.3.6 and `langgraph-checkpoint` 4.4.2. The model was replaced by a scripted stand-in (see the [appendix](#appendix-run-the-examples-without-an-api-key)), so the outputs are real but the model's choices are fixed.
 
@@ -91,7 +91,7 @@ There are two questions here.
 
 **Why keep it in RAM?** Because it needs nothing else. There is no database to install, no file to clean up and no password to manage. That makes it ideal for learning, demos and automated tests. The price is that everything is lost when the program stops.
 
-> **Interactive version:** [Diagram 1](interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-1-checkpoints.html)
+> **Interactive version:** [Diagram 1](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-1-checkpoints.html)
 
 ---
 
@@ -363,7 +363,7 @@ flowchart TD
     class N,M,S,P pick
 ```
 
-> **Interactive version:** [Diagram 2](interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-2-restart.html)
+> **Interactive version:** [Diagram 2](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-2-restart.html)
 
 | | No checkpointer | `InMemorySaver` | `SqliteSaver` | `PostgresSaver` |
 |---|---|---|---|---|
@@ -422,7 +422,7 @@ sequenceDiagram
 
 The model was called twice in total, not three times. Without a checkpointer, `invoke(None)` raises an error, because there is nothing to continue from.
 
-> **Interactive version:** [Diagram 1](interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-1-checkpoints.html), scenario "A step fails"
+> **Interactive version:** [Diagram 1](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-1-checkpoints.html), scenario "A step fails"
 
 ---
 
@@ -475,7 +475,7 @@ The model was called twice in total, not three times. Without a checkpointer, `i
 
 Two requests on the same thread both load the same copy. Each adds its own message and saves. The one that saves last wins, and the other message is gone. In our test this happened every time, with `InMemorySaver` and also with `PostgresSaver`, so changing the saver does not fix it.
 
-> **Interactive version:** [Diagram 3](interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-3-two-at-once.html)
+> **Interactive version:** [Diagram 3](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/inmemory-checkpoint/concept-langchain-inmemory-checkpoint-diagram-3-two-at-once.html)
 
 In a single program, one lock per thread is enough:
 

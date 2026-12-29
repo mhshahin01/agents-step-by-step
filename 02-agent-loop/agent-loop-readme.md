@@ -20,8 +20,8 @@ Complete the [simple-agent folder](../01-simple-agent/simple-agent-readme.md) fi
 
 ## Interactive study
 
-- [Follow the execution](tutorials/interactive/agent-loop/agent-loop-diagram-1-execution.html): step through the harness, model, tool, and message history.
-- [Follow the messages](tutorials/interactive/agent-loop/agent-loop-diagram-2-messages.html): watch a tool request and its correlated result enter the conversation.
+- [Follow the execution](https://mhshahin01.github.io/agents-step-by-step/02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-1-execution.html): step through the harness, model, tool, and message history.
+- [Follow the messages](https://mhshahin01.github.io/agents-step-by-step/02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-2-messages.html): watch a tool request and its correlated result enter the conversation.
 - [Agent-loop concept guide](tutorials/concept-agent-loop.md): review the decision log, failure cases, glossary, and interview questions.
 
 ## What you should be able to explain

@@ -2,7 +2,7 @@
 
 Learn how to inspect an agent's execution without changing its behavior. Both examples use the same local model, weather tool, prompt, and question so the tracing backend is the only meaningful difference.
 
-> **Interactive diagram:** [Compare local execution, LangSmith, and Langfuse](interactive/tracing/tracing-diagram-1-observability.html). Keep the `interactive` folder beside this tutorial so the link works.
+> **Interactive diagram:** [Compare local execution, LangSmith, and Langfuse](https://mhshahin01.github.io/agents-step-by-step/03-tracing/tutorials/interactive/tracing/tracing-diagram-1-observability.html). The link opens the hosted version on GitHub Pages.
 >
 > **LangSmith deep dive:** Continue with [LangSmith tracing and how it compares with Langfuse](concept-langsmith.md) for a dedicated concept guide, tradeoff analysis, and use-case fit explorer.
 

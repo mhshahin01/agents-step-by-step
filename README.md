@@ -2,6 +2,8 @@
 
 Learn to build AI agents from zero to hero through small, runnable Python examples. Each module adds one clear concept, explains how it works, and runs locally with open-weight models.
 
+[Open the interactive diagram gallery](https://mhshahin01.github.io/agents-step-by-step/) to explore all 17 diagrams on GitHub Pages.
+
 ## Learning approach
 
 - **Start simple:** understand models, tools, prompts, and the agent loop before adding infrastructure.

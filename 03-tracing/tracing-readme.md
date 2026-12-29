@@ -8,7 +8,7 @@ Learn how to observe an agent's model calls, tool calls, results, and latency wi
 2. Run both modules with tracing disabled and inspect the normal agent result.
 3. Copy [`.env-sample`](../.env-sample) to `.env` and add your own credentials if you want hosted tracing.
 4. Follow the tutorial's hosted setup only if you have an account and want to send learning data to that service.
-5. Use the [interactive observability diagram](tutorials/interactive/tracing/tracing-diagram-1-observability.html) to compare local execution with the two tracing paths.
+5. Use the [interactive observability diagram](https://mhshahin01.github.io/agents-step-by-step/03-tracing/tutorials/interactive/tracing/tracing-diagram-1-observability.html) to compare local execution with the two tracing paths.
 
 ## Module map
 

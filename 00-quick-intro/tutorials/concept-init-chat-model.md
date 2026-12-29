@@ -4,7 +4,7 @@
 
 [Agent foundations](concept-agent-foundations.md) followed a question from your program to an answer. Here we pause *before* the question. By the end, you should be able to predict the class, constructor arguments, and point of failure for each of the three [quick-intro modules](../quick-intro-readme.md#module-map).
 
-> **[Open the interactive factory](interactive/init-chat-model/concept-init-chat-model-diagram-1-factory.html)** in a browser. First select `gemma4:e2b`, then OpenAI. Watch the highlighted branch and the equivalent Python constructor. The diagram runs offline. Keep the `interactive` folder beside this file.
+> **[Open the interactive factory](https://mhshahin01.github.io/agents-step-by-step/00-quick-intro/tutorials/interactive/init-chat-model/concept-init-chat-model-diagram-1-factory.html)** in a browser. First select `gemma4:e2b`, then OpenAI. Watch the highlighted branch and the equivalent Python constructor. The hosted diagram runs entirely in your browser and sends no application requests.
 
 ## Reading order
 
@@ -50,7 +50,7 @@ Use one spelling at a time. If you pass `model_provider="ollama"` explicitly, La
 
 ## Follow the factory
 
-> **[Step through the factory](interactive/init-chat-model/concept-init-chat-model-diagram-1-factory.html)**. Pause at the provider lookup and switch between the two Gemma tags.
+> **[Step through the factory](https://mhshahin01.github.io/agents-step-by-step/00-quick-intro/tutorials/interactive/init-chat-model/concept-init-chat-model-diagram-1-factory.html)**. Pause at the provider lookup and switch between the two Gemma tags.
 
 These examples supply a fixed model up front. The following steps describe the [locked](../../uv.lock) LangChain 1.7.1 implementation. Private helper names may change between releases.
 
@@ -282,7 +282,7 @@ Find the cache decorator on `_get_chat_model_creator`. Then find `creator_func(m
 
 ## Find the failure
 
-Use the [interactive factory](interactive/init-chat-model/concept-init-chat-model-diagram-1-factory.html) to compare the missing-model scenario with validation on and off.
+Use the [interactive factory](https://mhshahin01.github.io/agents-step-by-step/00-quick-intro/tutorials/interactive/init-chat-model/concept-init-chat-model-diagram-1-factory.html) to compare the missing-model scenario with validation on and off.
 
 | Symptom | Where execution stopped | What to try |
 | --- | --- | --- |

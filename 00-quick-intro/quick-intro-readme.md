@@ -24,9 +24,9 @@ The hosted examples may incur provider charges. They need network access and you
 
 ## Interactive diagrams
 
-- [Trace the model factory](tutorials/interactive/init-chat-model/concept-init-chat-model-diagram-1-factory.html) to follow a model identifier through parsing, provider lookup, construction, and invocation offline.
-- [Follow a direct model call](tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-1-request-path.html): switch providers, step through invocation, and inspect what each component does.
-- [Build from model to agent](tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-2-building-blocks.html): compare a model, a model with context, an agent, and an agent with memory.
+- [Trace the model factory](https://mhshahin01.github.io/agents-step-by-step/00-quick-intro/tutorials/interactive/init-chat-model/concept-init-chat-model-diagram-1-factory.html) to follow a model identifier through parsing, provider lookup, construction, and invocation offline.
+- [Follow a direct model call](https://mhshahin01.github.io/agents-step-by-step/00-quick-intro/tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-1-request-path.html): switch providers, step through invocation, and inspect what each component does.
+- [Build from model to agent](https://mhshahin01.github.io/agents-step-by-step/00-quick-intro/tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-2-building-blocks.html): compare a model, a model with context, an agent, and an agent with memory.
 
 ## What you should be able to explain
 

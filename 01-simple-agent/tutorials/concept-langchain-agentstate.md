@@ -6,11 +6,11 @@ A beginner-friendly tutorial on agent state in LangChain, with small examples yo
 >
 > | File | What you can do | Tutorial sections |
 > |---|---|---|
-> | [Diagram 1: One request, step by step](interactive/agentstate/concept-langchain-agentstate-diagram-1-one-request.html) | Step through a refund request and watch state fill up | [Part 1](#part-1-what-is-agentstate), [Part 2](#part-2-why-does-it-exist), [Part 5](#part-5-walkthrough-a-refund-request) |
-> | [Diagram 2: What survives the next call](interactive/agentstate/concept-langchain-agentstate-diagram-2-saving-state.html) | Send messages with and without a checkpointer | [Part 3, step 5](#step-5-keep-state-between-calls) |
-> | [Diagram 3: Where should this value live?](interactive/agentstate/concept-langchain-agentstate-diagram-3-where-data-lives.html) | Pick a value and see the right place for it | [Part 4](#part-4-when-should-you-use-it) |
+> | [Diagram 1: One request, step by step](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-1-one-request.html) | Step through a refund request and watch state fill up | [Part 1](#part-1-what-is-agentstate), [Part 2](#part-2-why-does-it-exist), [Part 5](#part-5-walkthrough-a-refund-request) |
+> | [Diagram 2: What survives the next call](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-2-saving-state.html) | Send messages with and without a checkpointer | [Part 3, step 5](#step-5-keep-state-between-calls) |
+> | [Diagram 3: Where should this value live?](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-3-where-data-lives.html) | Pick a value and see the right place for it | [Part 4](#part-4-when-should-you-use-it) |
 >
-> Keep the `interactive` folder beside this file so the links work.
+> These links open the hosted interactive versions on GitHub Pages.
 
 All code was run with Python 3.13, `langchain` 1.7.1 and `langgraph` 1.3.6. The model was replaced by a scripted stand-in (see the [appendix](#appendix-run-the-examples-without-an-api-key)), so the outputs are real but the model's choices are fixed. A live model may word things differently.
 
@@ -54,7 +54,7 @@ flowchart TD
     class M,T,W app
 ```
 
-> **Interactive version:** [Diagram 1](interactive/agentstate/concept-langchain-agentstate-diagram-1-one-request.html)
+> **Interactive version:** [Diagram 1](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-1-one-request.html)
 
 What is inside:
 
@@ -332,7 +332,7 @@ chat-2 2 1
 
 The columns are thread, number of messages, and `call_count`. The second `chat-1` call continued from the saved copy, and the custom field was saved too. `chat-2` started fresh.
 
-> **Interactive version:** [Diagram 2](interactive/agentstate/concept-langchain-agentstate-diagram-2-saving-state.html)
+> **Interactive version:** [Diagram 2](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-2-saving-state.html)
 
 | | Agent state | Checkpointer | Store |
 |---|---|---|---|
@@ -411,7 +411,7 @@ flowchart TD
     class M,F st
 ```
 
-> **Interactive version:** [Diagram 3](interactive/agentstate/concept-langchain-agentstate-diagram-3-where-data-lives.html)
+> **Interactive version:** [Diagram 3](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-3-where-data-lives.html)
 
 | Data | Best place | Why |
 |---|---|---|
@@ -465,7 +465,7 @@ sequenceDiagram
 
 **What if the model asks for both tools in one reply?** The refund is refused the first time. Tools in the same step all start from the state as it was before that step, so the refund tool cannot see the new `verified` value yet. The model reads the refusal, asks again, and the second try works. The failure is on the safe side.
 
-> **Interactive version:** [Diagram 1](interactive/agentstate/concept-langchain-agentstate-diagram-1-one-request.html), scenario "Both in one reply"
+> **Interactive version:** [Diagram 1](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/agentstate/concept-langchain-agentstate-diagram-1-one-request.html), scenario "Both in one reply"
 
 ---
 

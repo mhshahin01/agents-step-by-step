@@ -4,12 +4,12 @@ Learn the agent loop by building it manually, then letting LangChain perform the
 
 > **Study beside the code:** [Manual loop](../code/1-manual_agent_loop.py) and [LangChain loop](../code/2-langchain_agent_loop.py).
 >
-> **Interactive diagrams:** Keep the `interactive` folder beside this tutorial so these links work.
+> **Interactive diagrams:** These links open the hosted interactive versions on GitHub Pages.
 >
 > | Diagram | What you can do | Tutorial sections |
 > | --- | --- | --- |
-> | [1. Follow the execution](interactive/agent-loop/agent-loop-diagram-1-execution.html) | Step through the model, harness, tool, and history. Switch between the manual and LangChain versions. | Parts 1, 2, and 5 |
-> | [2. Follow the messages](interactive/agent-loop/agent-loop-diagram-2-messages.html) | Watch the conversation grow and see which data each message carries. | Parts 2 and 5 |
+> | [1. Follow the execution](https://mhshahin01.github.io/agents-step-by-step/02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-1-execution.html) | Step through the model, harness, tool, and history. Switch between the manual and LangChain versions. | Parts 1, 2, and 5 |
+> | [2. Follow the messages](https://mhshahin01.github.io/agents-step-by-step/02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-2-messages.html) | Watch the conversation grow and see which data each message carries. | Parts 2 and 5 |
 
 ## Table of contents
 
@@ -48,7 +48,7 @@ The chef is the model. The assistant is your Python code. The ingredient is the 
 6. Send the expanded conversation back to the model.
 7. Stop when the model returns no tool calls. Its response is the final answer.
 
-> **Interactive version:** [Diagram 1: Follow the execution](interactive/agent-loop/agent-loop-diagram-1-execution.html)
+> **Interactive version:** [Diagram 1: Follow the execution](https://mhshahin01.github.io/agents-step-by-step/02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-1-execution.html)
 
 ### The complete loop at a glance
 
@@ -187,7 +187,7 @@ Python selects the function, unpacks the arguments, executes it, and stores the 
 
 The `while True` loop returns to `model.invoke(messages)`. This time the model can see the weather result, so it can answer without another tool call.
 
-> **Interactive version:** [Diagram 2: Follow the messages](interactive/agent-loop/agent-loop-diagram-2-messages.html)
+> **Interactive version:** [Diagram 2: Follow the messages](https://mhshahin01.github.io/agents-step-by-step/02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-2-messages.html)
 
 ### Module 2: Move the same responsibilities into LangChain
 
@@ -363,7 +363,7 @@ The first `AIMessage` can have empty visible text because its important payload 
 
 The external sequence is the same. The difference is that `create_agent` owns the manual loop's append, inspect, dispatch, correlate, and repeat operations. The application supplies the model, prompt, tool, and user message, then reads the returned history.
 
-> **Interactive versions:** [Execution stepper](interactive/agent-loop/agent-loop-diagram-1-execution.html) and [message stepper](interactive/agent-loop/agent-loop-diagram-2-messages.html)
+> **Interactive versions:** [Execution stepper](https://mhshahin01.github.io/agents-step-by-step/02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-1-execution.html) and [message stepper](https://mhshahin01.github.io/agents-step-by-step/02-agent-loop/tutorials/interactive/agent-loop/agent-loop-diagram-2-messages.html)
 
 ## Part 6: Scenarios and failure cases
 

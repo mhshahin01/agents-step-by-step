@@ -2,7 +2,7 @@
 
 Start with one small question: how can a local model use a Python function? You will build the answer one step at a time, keeping every version small enough to read and run.
 
-> **Interactive diagram:** [Follow the agent loop](interactive/simple-agent-diagram-1-agent-loop.html). Step through the messages and select each component. Keep the `interactive` folder beside this README so the link works.
+> **Interactive diagram:** [Follow the agent loop](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/simple-agent-diagram-1-agent-loop.html). Step through the messages and select each component. The link opens the hosted version on GitHub Pages.
 
 ## The story in ten steps
 
@@ -95,7 +95,7 @@ LangChain agent harness ----> ChatOllama
            Final model response
 ```
 
-[Open the interactive version](interactive/simple-agent-diagram-1-agent-loop.html) to follow one step at a time.
+[Open the interactive version](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/simple-agent-diagram-1-agent-loop.html) to follow one step at a time.
 
 ### When this pattern fits
 
@@ -228,7 +228,7 @@ The LangChain harness executes it locally in the Python process, not inside the 
 | --- | --- |
 | [`1-simple_agent.py`](../code/1-simple_agent.py) | Tool, model, agent construction, and invocation |
 | [`concept-simple-agent.md`](concept-simple-agent.md) | Concepts, walkthrough, commands, and exercises |
-| [`interactive/simple-agent-diagram-1-agent-loop.html`](interactive/simple-agent-diagram-1-agent-loop.html) | Interactive agent-loop diagram |
+| [`interactive/simple-agent-diagram-1-agent-loop.html`](https://mhshahin01.github.io/agents-step-by-step/01-simple-agent/tutorials/interactive/simple-agent-diagram-1-agent-loop.html) | Interactive agent-loop diagram |
 | [`../pyproject.toml`](../../pyproject.toml) | Shared LangChain and Ollama dependencies |
 
 ### The picture

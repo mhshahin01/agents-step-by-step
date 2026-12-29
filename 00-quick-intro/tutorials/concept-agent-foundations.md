@@ -2,12 +2,12 @@
 
 Learn what models, large language models, chat models, prompts, messages, context, tools, agents, state, and memory mean. Run the smallest local example, then compare the same LangChain pattern with OpenAI and Anthropic.
 
-> **About the diagrams:** Keep the `interactive` folder beside this tutorial so these links work.
+> **About the diagrams:** These links open the hosted interactive versions on GitHub Pages.
 >
 > | Diagram | What you can do | Tutorial sections |
 > | --- | --- | --- |
-> | [1. Follow a direct model call](interactive/agent-foundations/concept-agent-foundations-diagram-1-request-path.html) | Switch providers and step through initialization, invocation, generation, and the returned message. | Parts 1, 2, and 5 |
-> | [2. Build from model to agent](interactive/agent-foundations/concept-agent-foundations-diagram-2-building-blocks.html) | Compare a model, a model with context, an agent, and an agent with memory. | Parts 1, 4, and 5 |
+> | [1. Follow a direct model call](https://mhshahin01.github.io/agents-step-by-step/00-quick-intro/tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-1-request-path.html) | Switch providers and step through initialization, invocation, generation, and the returned message. | Parts 1, 2, and 5 |
+> | [2. Build from model to agent](https://mhshahin01.github.io/agents-step-by-step/00-quick-intro/tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-2-building-blocks.html) | Compare a model, a model with context, an agent, and an agent with memory. | Parts 1, 4, and 5 |
 
 ## Table of contents
 
@@ -69,7 +69,7 @@ flowchart LR
     class U io
 ```
 
-> **Interactive version:** [Diagram 1: Follow a direct model call](interactive/agent-foundations/concept-agent-foundations-diagram-1-request-path.html)
+> **Interactive version:** [Diagram 1: Follow a direct model call](https://mhshahin01.github.io/agents-step-by-step/00-quick-intro/tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-1-request-path.html)
 
 ### Worked example
 
@@ -94,7 +94,7 @@ These ideas build on one another:
 
 Context is supplied for a call. Memory is retained state that can become context in a later call. They are related, but they are not synonyms.
 
-> **Interactive version:** [Diagram 2: Build from model to agent](interactive/agent-foundations/concept-agent-foundations-diagram-2-building-blocks.html)
+> **Interactive version:** [Diagram 2: Build from model to agent](https://mhshahin01.github.io/agents-step-by-step/00-quick-intro/tutorials/interactive/agent-foundations/concept-agent-foundations-diagram-2-building-blocks.html)
 
 ### When to use each level
 
